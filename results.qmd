@@ -1,0 +1,123 @@
+---
+title: "Results: 2017"
+subtitle: "RQ1 and RQ2: accuracy on held-out blocks, and how the U-Net compares"
+---
+
+```{python}
+import json, pandas as pd, numpy as np, plotly.graph_objects as go, plotly.express as px
+res = json.load(open("data/results/unet_results.json"))
+yrs = json.load(open("data/years/years_results.json"))
+tb = pd.read_csv("data/results/test_blocks.csv")
+```
+
+## RQ1: tree-pixel accuracy on held-out blocks {#rq1}
+
+::: {.rq}
+How accurately can a U-Net identify tree-canopy pixels in 2017 NAIP imagery, compared with the City's classified canopy reference, in geographically held-out areas?
+:::
+
+On all 56.3 million labelled pixels of the 60 test blocks, the U-Net reaches a **tree IoU of 0.754** (95% interval 0.72–0.78), **precision of 0.835**, **recall of 0.885** and an **F1 of 0.859** (0.84–0.88). An IoU of 0.75 means that, of all pixels either the model or the City calls tree, three-quarters are called tree by both. The model leans slightly towards calling tree: it labels 18.6% of test pixels as tree against the reference's 17.5%. Put plainly, it misses about one tree pixel in nine, and about one pixel in six that it calls tree is not tree in the City's map.
+
+```{python}
+#| label: fig-metrics
+#| fig-cap: "Tree-class accuracy of the U-Net and the NDVI threshold on the 60 test blocks, with 95% block-bootstrap intervals where computed."
+t = res["test"]
+ms = ["iou", "precision", "recall", "f1"]; lab = ["Tree IoU", "Precision", "Recall", "F1"]
+fig = go.Figure()
+for key, ci, name, col in [("unet", "unet_ci95", "U-Net", "#1b7837"), ("ndvi_threshold", "ndvi_ci95", "NDVI threshold", "#f1a340")]:
+    v = [t[key][m] for m in ms]
+    lo = [v[i] - t[ci][m][0] if m in t[ci] else 0 for i, m in enumerate(ms)]
+    hi = [t[ci][m][1] - v[i] if m in t[ci] else 0 for i, m in enumerate(ms)]
+    fig.add_bar(x=lab, y=v, name=name, marker_color=col, error_y=dict(type="data", array=hi, arrayminus=lo, color="#333"),
+                hovertemplate="%{x}: %{y:.3f}<extra>" + name + "</extra>", text=[f"{x:.2f}" for x in v], textposition="inside")
+fig.update_layout(barmode="group", template="simple_white", height=360, yaxis=dict(range=[0, 1], title="Score"),
+                  margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=-0.15))
+fig.show()
+```
+
+### Where the model does well, and where it struggles
+
+Pooled figures hide a wide spread between places. The median test-block IoU is 0.69 (interquartile range 0.62–0.77), and much of the spread follows the amount of canopy in a block: in the 19 test blocks with at least 20% canopy the median IoU is 0.82, but in the nine with less than 5% it is 0.52. The map below shows every test block; switch layers to compare the U-Net with the greenness baseline, and click a block for its scores.
+
+```{python}
+#| label: fig-testmap
+#| fig-cap: "Tree IoU in each of the 60 held-out test blocks. Wooded blocks in the north-west and north-east score highest; sparse blocks in South Philadelphia and along the Delaware score lowest."
+import folium, branca.colormap as cm
+blocks = json.load(open("assets/geo/blocks.geojson"))
+test = {"type": "FeatureCollection", "features": [f for f in blocks["features"] if f["properties"]["split"] == "test"]}
+cmap = cm.LinearColormap(["#d73027", "#fee08b", "#1a9850"], vmin=0.3, vmax=0.95, caption="Tree IoU")
+m = folium.Map(location=[40.0, -75.13], zoom_start=11, tiles="CartoDB positron", control_scale=True)
+for field, name, show in [("unet_iou", "U-Net IoU", True), ("ndvi_iou", "NDVI threshold IoU", False)]:
+    folium.GeoJson(test, name=name, show=show,
+        style_function=lambda f, k=field: {"fillColor": cmap(max(0.3, min(0.95, f["properties"][k]))), "color": "#333", "weight": 0.6, "fillOpacity": 0.8},
+        highlight_function=lambda f: {"weight": 2.5, "color": "#000"},
+        tooltip=folium.GeoJsonTooltip(["block", "canopy", "unet_iou", "unet_f1", "ndvi_iou"],
+                                      aliases=["Block", "Reference canopy (%)", "U-Net IoU", "U-Net F1", "NDVI IoU"])).add_to(m)
+cmap.add_to(m)
+folium.LayerControl(collapsed=False).add_to(m)
+m
+```
+
+```{python}
+#| label: fig-iou-canopy
+#| fig-cap: "Tree IoU in each test block against the block's reference canopy share. Both methods improve as canopy increases, and the U-Net is higher in every block. Hover for details."
+d = tb.assign(canopy=tb.tree_share * 100)
+fig = go.Figure()
+for col, name, c in [("unet_iou", "U-Net", "#1b7837"), ("ndvi_iou", "NDVI threshold", "#f1a340")]:
+    fig.add_scatter(x=d.canopy, y=d[col], mode="markers", name=name, marker=dict(color=c, size=8, opacity=0.85, line=dict(width=0.5, color="white")),
+                    customdata=d[["block"]], hovertemplate="Block %{customdata[0]}<br>Canopy %{x:.1f}%<br>IoU %{y:.2f}<extra>" + name + "</extra>")
+fig.update_layout(template="simple_white", height=380, xaxis_title="Reference canopy in block (%)", yaxis_title="Tree IoU",
+                  margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=-0.2))
+fig.show()
+```
+
+Some of this pattern is the arithmetic of the measure: IoU punishes a few misplaced pixels heavily when the class is rare, and the lowest single value (0.13) belongs to a block with 0.1% canopy. But it is also substantive. The neighbourhoods with the fewest trees, which are also the poorer and more heat-exposed ones, are where the model is least certain.
+
+### What the errors look like
+
+In the three blocks below, the City's reference and the U-Net's mask are strikingly similar at a glance. Errors cluster at **crown edges**, where a 1 m pixel is genuinely mixed; around **isolated street trees** on rowhouse streets, which are sometimes missed or slightly enlarged; and on **rough, green ground** that resembles foliage in a summer photograph. Some of what is scored as error is probably not error at all: the reference combines 2017 imagery with 2018 lidar, so a tree felled or pruned between the two dates disagrees with the photograph the U-Net sees.
+
+![Test blocks at the 90th (top), 50th and 10th percentile of IoU: NAIP, City reference, U-Net mask and errors. Green: both tree; red: U-Net only; blue: reference only.](assets/img/error_examples.jpg)
+
+## RQ2: against a baseline, across runs and against Sentinel-2 {#rq2}
+
+::: {.rq}
+How does the U-Net compare with a greenness baseline and with the Sentinel-2 models at 60 m, and is its accuracy stable across training runs?
+:::
+
+**Against greenness.** A tuned NDVI threshold finds most trees (recall 0.82) but cannot separate them from lawns, parks and playing fields, so a third of what it calls tree is not (precision 0.61). Its IoU of 0.540 is 0.21 below the U-Net's, and the U-Net is ahead in every one of the 60 test blocks.
+
+**Across runs.** I trained the model a second time with identical data and settings but a different random seed, which changes the decoder's starting weights, the order of patches and the augmentations. The second run chose the same epoch and threshold on validation blocks and reached a tree IoU of 0.750 and an F1 of 0.857 on the test blocks, within 0.005 of the first run on every measure. The result is a property of the method rather than of one run.
+
+**Against my Sentinel-2 models.** The two projects share a reference and a city, so they can be compared on common ground. I took every 60 m cell from the Sentinel-2 project that lies wholly inside a U-Net test block (12,709 cells), summed the U-Net's tree mask over each cell, and compared it, and the Sentinel models' out-of-fold predictions for the same cells, with the City's canopy share. None of the three models had been trained on those cells.
+
+```{python}
+#| label: fig-60m
+#| fig-cap: "Error in canopy share across 12,709 held-out cells of 60 m. Lower is better."
+c = pd.DataFrame(res["comparison_60m"]).T.reset_index().rename(columns={"index": "Model"})
+long = c.melt(id_vars="Model", value_vars=["rmse_points", "mae_points"], var_name="Measure", value_name="Points")
+long["Measure"] = long.Measure.map({"rmse_points": "RMSE", "mae_points": "MAE"})
+fig = px.bar(long, x="Measure", y="Points", color="Model", barmode="group", text_auto=".2f",
+             color_discrete_sequence=["#1b7837", "#2166ac", "#92c5de"])
+fig.update_layout(template="simple_white", height=360, yaxis_title="Percentage points", xaxis_title=None,
+                  margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=-0.2, title=None))
+fig.show()
+```
+
+| Model | Input | RMSE (points) | MAE (points) | Bias (points) | R² |
+|---|---|---|---|---|---|
+| U-Net | NAIP, 1 m | **4.71** | **2.45** | +1.11 | **0.961** |
+| CNN | Sentinel-2, 10 m | 5.86 | 3.75 | +0.74 | 0.939 |
+| XGBoost | Sentinel-2, 15 features | 6.77 | 4.45 | +0.03 | 0.918 |
+
+: Canopy share in 12,709 held-out cells of 60 m {.striped}
+
+![City reference canopy against predicted canopy in each 60 m cell: U-Net (left), Sentinel-2 CNN (centre) and XGBoost (right).](assets/img/comparison_60m.jpg)
+
+The U-Net's error is about a fifth lower than the Sentinel CNN's, and its scatter hugs the diagonal more tightly at low and moderate canopy, where most of Philadelphia lies. The comparison flatters it in one respect, however: because the reference was built partly from the same photographs, the U-Net reproduces a map derived in part from its own input, whereas the Sentinel models had to learn from an independent sensor. In that light, the narrow gap is a strong result for free satellite imagery. The larger gain from aerial imagery is qualitative: the U-Net shows *where* within a cell the trees stand, which no 10 m model can.
+
+## A citywide 1 m map
+
+Applying the selected model to all 395 blocks gives a citywide 1 m tree mask and a 10 m summary of canopy percentage. It reproduces the familiar geography of Philadelphia's canopy: dense woodland along the Wissahickon and Pennypack and in Fairmount Park, a lighter scatter through the Northwest and Northeast, and very little across South Philadelphia, the river wards and the industrial Delaware waterfront. Because it includes the training blocks, its accuracy is the held-out figure above, not its agreement with the reference everywhere. Summed to census tracts, it matches the reference with an error of 1.4 points (R² 0.98); the [next page](transfer.qmd#tracts) maps it tract by tract.
+
+![The U-Net's canopy prediction for 2017, summarised from the 1 m mask to 10 m cells.](assets/img/citywide_unet_canopy.jpg){width=85%}

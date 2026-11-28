@@ -1,0 +1,124 @@
+---
+title: "Results: 2019 and 2022"
+subtitle: "RQ3: does the model hold up on later flights, and what does it say about canopy since 2017?"
+---
+
+```{python}
+import json, pandas as pd, numpy as np, plotly.graph_objects as go, plotly.express as px
+res = json.load(open("data/results/unet_results.json"))
+yrs = json.load(open("data/years/years_results.json"))
+tracts = json.load(open("assets/geo/tracts.geojson"))
+```
+
+::: {.rq}
+Does the model hold up on later NAIP flights, and what does it suggest about Philadelphia's canopy since 2017?
+:::
+
+## How the later flights were fed to the model
+
+The 2017 model was applied unchanged to the 2019 and 2022 flights, read onto the same 1 m grid. For each year, two choices were made on validation blocks only, scored against the 2018 reference: whether to scale the new imagery with the 2017 band statistics or with the new flight's own statistics, and the decision threshold. For 2019 the flight's own statistics were best, and for 2022 the 2017 statistics; in both years the best threshold was 0.30, the lowest value tried, which is a first sign that the model is less confident about trees in these images. Test blocks were then scored once.
+
+## Accuracy against the 2018 reference
+
+```{python}
+#| label: fig-years
+#| fig-cap: "Test-block tree IoU and F1 against the 2018 reference, with 95% block-bootstrap intervals, for both 2017 training runs and the two later flights."
+t = res["test"]; s7 = yrs["seed_check"]; tr = yrs["transfer"]
+rows = [("2017 (summer)", t["unet"], t["unet_ci95"]), ("2017, second run", s7["test"], s7["test_ci95"]),
+        ("2019 (October)", tr["2019"]["test"], tr["2019"]["test_ci95"]), ("2022 (April–May)", tr["2022"]["test"], tr["2022"]["test_ci95"])]
+fig = go.Figure()
+for m, name, col in [("iou", "Tree IoU", "#1b7837"), ("f1", "F1", "#a6dba0")]:
+    v = [r[1][m] for r in rows]
+    fig.add_bar(x=[r[0] for r in rows], y=v, name=name, marker_color=col, text=[f"{x:.2f}" for x in v], textposition="inside",
+                error_y=dict(type="data", array=[r[2][m][1] - r[1][m] for r in rows], arrayminus=[r[1][m] - r[2][m][0] for r in rows], color="#333"),
+                hovertemplate="%{x}<br>" + name + " %{y:.3f}<extra></extra>")
+fig.update_layout(barmode="group", template="simple_white", height=370, yaxis=dict(range=[0, 1], title="Score"),
+                  margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=-0.15))
+fig.show()
+```
+
+| Flight | Season | Tree IoU (95% interval) | Precision | Recall | F1 | Tree share predicted (reference 17.5%) |
+|---|---|---|---|---|---|---|
+| 2017 | June–September | 0.754 (0.72–0.78) | 0.835 | 0.885 | 0.859 | 18.6% |
+| 2019 | October | 0.569 (0.53–0.60) | 0.736 | 0.714 | 0.725 | 17.0% |
+| 2022 | Late April–mid-May | 0.522 (0.47–0.57) | 0.729 | 0.648 | 0.686 | 15.6% |
+
+: Test-block accuracy by flight, against the 2018 reference {.striped}
+
+Accuracy falls clearly on both later flights, and recall falls further than precision, so the model misses more trees rather than inventing them. Part of the fall is real change, since any tree felled or planted after 2018 now counts as an error. But the size of the drop, and the fact that it is larger for 2022 than for 2019, point mainly to the imagery itself. The 2019 photographs, flown in mid- to late October under a low sun, show browner, darker crowns and long shadows; the 2022 photographs, flown between late April and mid-May, show many crowns still pale or only partly in leaf. The median NDVI of pixels the reference calls tree is 0.30 in 2017, **0.07 in 2019** and 0.30 in 2022. NAIP is not calibrated between years, so these values are not a measure of leaf health, but the collapse in near-infrared contrast in 2019 is consistent with autumn foliage.
+
+![The same test block in the 2017, 2019 and 2022 flights (top) and the U-Net's tree mask for each (bottom). The model was trained only on 2017.](assets/img/years_example.jpg)
+
+## What the model suggests about change
+
+Summed over all 395 blocks, modelled canopy is 19.9% in 2017, 18.2% in 2019 and 17.0% in 2022, against 19.0% in the 2018 reference. Taken at face value, that is a loss of about three points in five years. **It should not be taken at face value.** On the test blocks, where the 2018 reference is known, the model over-predicts canopy by 1.0 point in 2017 but under-predicts by 0.5 points in 2019 and 2.0 points in 2022. Its bias therefore shifts by almost exactly the amount by which its citywide estimate falls.
+
+```{python}
+#| label: fig-bias
+#| fig-cap: "The fall in modelled citywide canopy since 2017 beside the shift in the model's own bias on the test blocks. The two are almost identical, so the apparent decline cannot be separated from the change of season."
+cs = yrs["citywide_share"]
+ref_t = t["unet"]["reference_tree_share"]
+bias = {"2017": (t["unet"]["predicted_tree_share"] - ref_t) * 100,
+        "2019": (tr["2019"]["test"]["predicted_tree_share"] - ref_t) * 100,
+        "2022": (tr["2022"]["test"]["predicted_tree_share"] - ref_t) * 100}
+yy = ["2019", "2022"]
+change = [cs[f"unet_{y}"] - cs["unet_2017"] for y in yy]
+shift = [bias[y] - bias["2017"] for y in yy]
+fig = go.Figure()
+fig.add_bar(x=yy, y=change, name="Change in modelled citywide canopy since 2017", marker_color="#1b7837",
+            text=[f"{v:+.1f}" for v in change], textposition="outside", hovertemplate="%{x}: %{y:+.2f} points<extra></extra>")
+fig.add_bar(x=yy, y=shift, name="Shift in model bias on test blocks since 2017", marker_color="#e08214",
+            text=[f"{v:+.1f}" for v in shift], textposition="outside", hovertemplate="%{x}: %{y:+.2f} points<extra></extra>")
+fig.update_layout(barmode="group", template="simple_white", height=360, yaxis=dict(title="Percentage points", range=[-3.8, 0.4]),
+                  margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=-0.15))
+fig.show()
+```
+
+The apparent decline is the size one would expect from the change of season alone, so it cannot be attributed to tree loss. Equally, it does not show that canopy is stable: real losses of a point or two would be hidden inside the same shift.
+
+## Canopy by tract and year {#tracts}
+
+What does persist across the years is the pattern between neighbourhoods. Use the layer control to move between the City's 2018 reference and the U-Net's estimate for each flight; click a tract for its values and median household income. Later years should be read as exploratory, for the reasons above.
+
+```{python}
+#| label: fig-tractmap
+#| fig-cap: "Canopy as a share of mapped area in Philadelphia's 384 census tracts: the City's 2018 reference and the U-Net's estimate for 2017, 2019 and 2022."
+import folium, branca.colormap as cm
+cmap = cm.StepColormap(["#f7fcf5", "#c7e9c0", "#74c476", "#31a354", "#006d2c", "#00441b"],
+                       index=[0, 5, 10, 15, 20, 30, 70], vmin=0, vmax=70, caption="Tree canopy (% of mapped area)")
+m = folium.Map(location=[40.0, -75.13], zoom_start=11, tiles="CartoDB positron", control_scale=True)
+for i, (field, name) in enumerate([("ref_2018", "City reference (2018)"), ("unet_2017", "U-Net, 2017 flight"),
+                                   ("unet_2019", "U-Net, 2019 flight"), ("unet_2022", "U-Net, 2022 flight")]):
+    fg = folium.FeatureGroup(name=name, overlay=False, show=(i == 0))
+    folium.GeoJson(tracts,
+        style_function=lambda f, k=field: {"fillColor": "#cccccc" if f["properties"][k] is None else cmap(f["properties"][k]),
+                                           "color": "#ffffff", "weight": 0.4, "fillOpacity": 0.85},
+        highlight_function=lambda f: {"weight": 2, "color": "#000"},
+        tooltip=folium.GeoJsonTooltip(["name", "ref_2018", "unet_2017", "unet_2019", "unet_2022", "income"],
+                                      aliases=["Tract", "Reference 2018 (%)", "U-Net 2017 (%)", "U-Net 2019 (%)", "U-Net 2022 (%)", "Median household income ($)"],
+                                      localize=True)).add_to(fg)
+    fg.add_to(m)
+cmap.add_to(m)
+folium.LayerControl(collapsed=False).add_to(m)
+m
+```
+
+```{python}
+#| label: fig-income
+#| fig-cap: "Mean tract canopy by household-income fifth, for the 2018 reference and each U-Net year. The gap between the richest and poorest fifth is about ten points in every case."
+q = pd.DataFrame(yrs["canopy_by_income"])
+q["income_q"] = q.income_q.replace({"2": "Second", "3": "Third", "4": "Fourth"})
+long = q.melt(id_vars="income_q", var_name="Source", value_name="Canopy")
+long["Source"] = long.Source.map({"ref_2018": "City reference 2018", "unet_2017": "U-Net 2017", "unet_2019": "U-Net 2019", "unet_2022": "U-Net 2022"})
+fig = px.bar(long, x="income_q", y="Canopy", color="Source", barmode="group", text_auto=".1f",
+             color_discrete_sequence=["#525252", "#1b7837", "#5aae61", "#a6dba0"],
+             labels={"income_q": "Tract median household income (fifths)", "Canopy": "Mean tract canopy (%)"})
+fig.update_layout(template="simple_white", height=380, margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=-0.22, title=None))
+fig.show()
+```
+
+The richest fifth of tracts holds 22.5% canopy in the reference and 20.8–23.3% in the three model years; the poorest fifth holds 12.7% and 10.5–13.2%. The gap is 9.8 points in the reference and 10.1, 10.3 and 10.3 points in the model years. Whatever the imagery, Philadelphia's poorest neighbourhoods have about ten points less canopy.
+
+## Answer to RQ3
+
+The model does not transfer reliably to flights taken out of season: its IoU falls by a quarter to a third, and its estimate of canopy shifts by as much as the change it would be asked to detect. The obstacle to monitoring Philadelphia's canopy with NAIP is therefore not the model but the timing of the flights. Since 2017, the only NAIP flights over the city have fallen outside the leaf-on season, so no canopy change since 2017 can yet be claimed from NAIP.

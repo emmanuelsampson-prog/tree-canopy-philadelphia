@@ -1,0 +1,143 @@
+{
+  "run": "naip_unet_v1",
+  "question": "Tree-pixel accuracy of a U-Net on 2017 NAIP against the City's classified reference in held-out 1 km blocks",
+  "imagery": {
+    "source": "NAIP 2017 via Microsoft Planetary Computer",
+    "items": 46,
+    "acquisition_dates": [
+      "2017-06-11",
+      "2017-06-12",
+      "2017-07-30",
+      "2017-07-31",
+      "2017-08-01",
+      "2017-08-09",
+      "2017-08-24",
+      "2017-09-10"
+    ],
+    "gsd_m": [
+      1.0
+    ],
+    "bands": [
+      "red",
+      "green",
+      "blue",
+      "nir"
+    ]
+  },
+  "labels": {
+    "source": "City of Philadelphia 2018 land cover raster (native 0.5 ft)",
+    "tree_class": 1,
+    "non_tree_classes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "rule": "1 m pixel = tree if >=50% of its mapped native pixels are tree; ignored if <50% mapped",
+    "provenance": "Reference derived from 2017 NAIP, 2018 lidar and planimetric data; no dataset-specific accuracy assessment reported"
+  },
+  "design": {
+    "block_m": 1000,
+    "context_m": 64,
+    "train_buffer_m": 64,
+    "patch_m": 256,
+    "split": {
+      "train": 275,
+      "test": 60,
+      "val": 60
+    },
+    "model": "U-Net, ResNet-34 encoder (ImageNet), 4 input bands",
+    "epochs": 20,
+    "steps_per_epoch": 250,
+    "batch": 16,
+    "best_epoch": 19,
+    "threshold": 0.45,
+    "ndvi_threshold": 0.26
+  },
+  "test": {
+    "unet": {
+      "iou": 0.7535864982538988,
+      "precision": 0.8353123068117646,
+      "recall": 0.8850883966163372,
+      "f1": 0.8594802697263793,
+      "overall_accuracy": 0.9492082417911122,
+      "reference_tree_share": 0.17549922690311784,
+      "predicted_tree_share": 0.1859571899999446
+    },
+    "ndvi_threshold": {
+      "iou": 0.5396631740649112,
+      "precision": 0.6115146719934593,
+      "recall": 0.8212041963507379,
+      "f1": 0.7010145896262883,
+      "overall_accuracy": 0.8770639363413227,
+      "reference_tree_share": 0.17549922690311784,
+      "predicted_tree_share": 0.2356782399338608
+    },
+    "unet_ci95": {
+      "iou": [
+        0.7189052045039337,
+        0.7825815582999607
+      ],
+      "precision": [
+        0.8124290225764658,
+        0.8561729022226413
+      ],
+      "recall": [
+        0.8598645405758027,
+        0.9036881672515265
+      ],
+      "f1": [
+        0.8364687038050727,
+        0.8780317002980927
+      ]
+    },
+    "ndvi_ci95": {
+      "iou": [
+        0.49140568819125047,
+        0.583759673031325
+      ],
+      "f1": [
+        0.6589832558705647,
+        0.7371821370602947
+      ]
+    },
+    "n_test_blocks": 60,
+    "n_test_pixels": 56298248
+  },
+  "comparison_60m": {
+    "U-Net (NAIP, 1 m)": {
+      "n_cells": 12709,
+      "rmse_points": 4.707,
+      "mae_points": 2.4549,
+      "bias_points": 1.1091,
+      "r2": 0.9605
+    },
+    "CNN (Sentinel-2, 10 m)": {
+      "n_cells": 12709,
+      "rmse_points": 5.8599,
+      "mae_points": 3.7503,
+      "bias_points": 0.7406,
+      "r2": 0.9388
+    },
+    "XGBoost (Sentinel-2)": {
+      "n_cells": 12709,
+      "rmse_points": 6.7691,
+      "mae_points": 4.4519,
+      "bias_points": 0.0285,
+      "r2": 0.9183
+    }
+  },
+  "comparison_area_means_pct": {
+    "reference": 18.65985870361328,
+    "U-Net (NAIP, 1 m)": 19.76900466030353,
+    "CNN (Sentinel-2, 10 m)": 19.400464526616933,
+    "XGBoost (Sentinel-2)": 18.688398409474146
+  },
+  "test_block_iou_quartiles": [
+    0.6171,
+    0.6903,
+    0.7748
+  ]
+}

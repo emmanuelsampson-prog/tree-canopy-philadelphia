@@ -1,0 +1,393 @@
+[
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Code and reports",
+    "section": "",
+    "text": "All code, notebooks, results and documents are in the public repository emmanuelsampson-prog/tree-canopy-philadelphia.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nThe two analysis notebooks, with their outputs\n\n\ndata/results/\n2017 results: block split, per-block test scores, training history, 60 m comparison, NAIP tiles used, band statistics and the full results summary\n\n\ndata/years/\n2019 and 2022 results: transfer scores, the second training run, the NAIP catalogue by year and canopy by tract and year\n\n\nassets/geo/\nBlock and tract boundaries with results attached, used by the interactive maps\n\n\nreports/\nThe submission report, the full report and the slides (PDF)\n\n\ndocs/\nThe rendered website",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#repository",
+    "href": "resources.html#repository",
+    "title": "Code and reports",
+    "section": "",
+    "text": "All code, notebooks, results and documents are in the public repository emmanuelsampson-prog/tree-canopy-philadelphia.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nThe two analysis notebooks, with their outputs\n\n\ndata/results/\n2017 results: block split, per-block test scores, training history, 60 m comparison, NAIP tiles used, band statistics and the full results summary\n\n\ndata/years/\n2019 and 2022 results: transfer scores, the second training run, the NAIP catalogue by year and canopy by tract and year\n\n\nassets/geo/\nBlock and tract boundaries with results attached, used by the interactive maps\n\n\nreports/\nThe submission report, the full report and the slides (PDF)\n\n\ndocs/\nThe rendered website",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#notebooks",
+    "href": "resources.html#notebooks",
+    "title": "Code and reports",
+    "section": "Notebooks",
+    "text": "Notebooks\nBoth notebooks run on Google Colab with a single GPU and write to their own run folder, so the earlier Sentinel-2 run is only ever read. Every stage saves its output and resumes after an interruption.\n\n11_unet_naip.ipynb: queries NAIP through the STAC API, builds the 1 m labels and blocks, checks alignment, makes the spatial split, trains the U-Net, chooses the epoch and threshold on validation blocks, scores the test blocks and the NDVI baseline, runs the 60 m comparison with the Sentinel-2 models, and writes the citywide map.\n12_naip_years.ipynb: repeats training with a second seed, lists every NAIP year in the catalogue, reads the 2019 and 2022 flights, chooses their settings on validation blocks, scores them on test blocks, and summarises canopy by year, tract and income.\n\nThe large rasters (the 1 m mask and the trained weights) are not stored in the repository; the notebooks regenerate them.",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#reports-and-slides",
+    "href": "resources.html#reports-and-slides",
+    "title": "Code and reports",
+    "section": "Reports and slides",
+    "text": "Reports and slides\n\nSubmission report (PDF)\nFull report (PDF)\nPresentation slides (PDF)",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#earlier-work",
+    "href": "resources.html#earlier-work",
+    "title": "Code and reports",
+    "section": "Earlier work",
+    "text": "Earlier work\nThis project builds on my earlier study, Seeing Philadelphia’s Trees from Space, which estimated canopy in 60 m cells from free Sentinel-2 imagery with XGBoost and a convolutional network, evaluated on five spatial folds. Its out-of-fold predictions are the Sentinel-2 benchmark used for RQ2.",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#references",
+    "href": "resources.html#references",
+    "title": "Code and reports",
+    "section": "References",
+    "text": "References\n\nO’Neil-Dunne, J. (2019). Tree Canopy Assessment: Philadelphia, PA. University of Vermont Spatial Analysis Laboratory for the City of Philadelphia. https://www.phila.gov/media/20200210173518/Tree-Canopy-Assessment-Report-12-03-19.pdf\nWHYY (2023, 23 February). After years of work, Philly releases final plan to increase the city’s tree canopy. https://whyy.org/articles/philly-final-plan-increase-tree-canopy/\nCity of Philadelphia. Philadelphia Land Cover Raster 2018, full metadata, via PASDA. https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PhiladelphiaLandCoverRaster2018.xml\nUSDA Farm Service Agency. National Agriculture Imagery Program 2017, Pennsylvania, metadata, via PASDA. https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2017.xml\nMicrosoft Planetary Computer. National Agriculture Imagery Program (NAIP). https://planetarycomputer.microsoft.com/dataset/naip\nCity of Philadelphia. Aerial Photography 2024, tile index, via PASDA. https://geo.btaa.org/catalog/pasda-7031\nRonneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. MICCAI 2015, LNCS 9351, 234–241.\nHe, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. Proceedings of CVPR 2016, 770–778.\nIakubovskii, P. (2019). Segmentation Models PyTorch. https://github.com/qubvel-org/segmentation_models.pytorch\nRoberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography, 40(8), 913–929.\nLoshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. ICLR 2019.\nMilletari, F., Navab, N., & Ahmadi, S.-A. (2016). V-Net: Fully convolutional neural networks for volumetric medical image segmentation. 3DV 2016, 565–571.\nU.S. Census Bureau. American Community Survey 2014–2018 5-year estimates and TIGER/Line census tracts. https://www.census.gov/data/developers/data-sets/acs-5year.html",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "transfer.html",
+    "href": "transfer.html",
+    "title": "Results: 2019 and 2022",
+    "section": "",
+    "text": "Does the model hold up on later NAIP flights, and what does it suggest about Philadelphia’s canopy since 2017?",
+    "crumbs": [
+      "Results",
+      "RQ3: 2019 and 2022"
+    ]
+  },
+  {
+    "objectID": "transfer.html#how-the-later-flights-were-fed-to-the-model",
+    "href": "transfer.html#how-the-later-flights-were-fed-to-the-model",
+    "title": "Results: 2019 and 2022",
+    "section": "How the later flights were fed to the model",
+    "text": "How the later flights were fed to the model\nThe 2017 model was applied unchanged to the 2019 and 2022 flights, read onto the same 1 m grid. For each year, two choices were made on validation blocks only, scored against the 2018 reference: whether to scale the new imagery with the 2017 band statistics or with the new flight’s own statistics, and the decision threshold. For 2019 the flight’s own statistics were best, and for 2022 the 2017 statistics; in both years the best threshold was 0.30, the lowest value tried, which is a first sign that the model is less confident about trees in these images. Test blocks were then scored once.",
+    "crumbs": [
+      "Results",
+      "RQ3: 2019 and 2022"
+    ]
+  },
+  {
+    "objectID": "transfer.html#accuracy-against-the-2018-reference",
+    "href": "transfer.html#accuracy-against-the-2018-reference",
+    "title": "Results: 2019 and 2022",
+    "section": "Accuracy against the 2018 reference",
+    "text": "Accuracy against the 2018 reference\n\n\n\n\n\n\n\n        \n        \n        \n\n\n(a) Test-block tree IoU and F1 against the 2018 reference, with 95% block-bootstrap intervals, for both 2017 training runs and the two later flights.\n\n\n\n\n\n\n                            \n                                            \n\n\n(b)\n\n\n\n\n\nFigure 1\n\n\n\n\n\nTest-block accuracy by flight, against the 2018 reference\n\n\n\n\n\n\n\n\n\n\n\nFlight\nSeason\nTree IoU (95% interval)\nPrecision\nRecall\nF1\nTree share predicted (reference 17.5%)\n\n\n\n\n2017\nJune–September\n0.754 (0.72–0.78)\n0.835\n0.885\n0.859\n18.6%\n\n\n2019\nOctober\n0.569 (0.53–0.60)\n0.736\n0.714\n0.725\n17.0%\n\n\n2022\nLate April–mid-May\n0.522 (0.47–0.57)\n0.729\n0.648\n0.686\n15.6%\n\n\n\nAccuracy falls clearly on both later flights, and recall falls further than precision, so the model misses more trees rather than inventing them. Part of the fall is real change, since any tree felled or planted after 2018 now counts as an error. But the size of the drop, and the fact that it is larger for 2022 than for 2019, point mainly to the imagery itself. The 2019 photographs, flown in mid- to late October under a low sun, show browner, darker crowns and long shadows; the 2022 photographs, flown between late April and mid-May, show many crowns still pale or only partly in leaf. The median NDVI of pixels the reference calls tree is 0.30 in 2017, 0.07 in 2019 and 0.30 in 2022. NAIP is not calibrated between years, so these values are not a measure of leaf health, but the collapse in near-infrared contrast in 2019 is consistent with autumn foliage.\n\n\n\nThe same test block in the 2017, 2019 and 2022 flights (top) and the U-Net’s tree mask for each (bottom). The model was trained only on 2017.",
+    "crumbs": [
+      "Results",
+      "RQ3: 2019 and 2022"
+    ]
+  },
+  {
+    "objectID": "transfer.html#what-the-model-suggests-about-change",
+    "href": "transfer.html#what-the-model-suggests-about-change",
+    "title": "Results: 2019 and 2022",
+    "section": "What the model suggests about change",
+    "text": "What the model suggests about change\nSummed over all 395 blocks, modelled canopy is 19.9% in 2017, 18.2% in 2019 and 17.0% in 2022, against 19.0% in the 2018 reference. Taken at face value, that is a loss of about three points in five years. It should not be taken at face value. On the test blocks, where the 2018 reference is known, the model over-predicts canopy by 1.0 point in 2017 but under-predicts by 0.5 points in 2019 and 2.0 points in 2022. Its bias therefore shifts by almost exactly the amount by which its citywide estimate falls.\n\n\n\n\n                            \n                                            \n\n\nFigure 2: The fall in modelled citywide canopy since 2017 beside the shift in the model’s own bias on the test blocks. The two are almost identical, so the apparent decline cannot be separated from the change of season.\n\n\n\n\nThe apparent decline is the size one would expect from the change of season alone, so it cannot be attributed to tree loss. Equally, it does not show that canopy is stable: real losses of a point or two would be hidden inside the same shift.",
+    "crumbs": [
+      "Results",
+      "RQ3: 2019 and 2022"
+    ]
+  },
+  {
+    "objectID": "transfer.html#tracts",
+    "href": "transfer.html#tracts",
+    "title": "Results: 2019 and 2022",
+    "section": "Canopy by tract and year",
+    "text": "Canopy by tract and year\nWhat does persist across the years is the pattern between neighbourhoods. Use the layer control to move between the City’s 2018 reference and the U-Net’s estimate for each flight; click a tract for its values and median household income. Later years should be read as exploratory, for the reasons above.\n\n\n\n\nMake this Notebook Trusted to load map: File -&gt; Trust Notebook\n\n\nFigure 3: Canopy as a share of mapped area in Philadelphia’s 384 census tracts: the City’s 2018 reference and the U-Net’s estimate for 2017, 2019 and 2022.\n\n\n\n\n\n\n\n\n                            \n                                            \n\n\nFigure 4: Mean tract canopy by household-income fifth, for the 2018 reference and each U-Net year. The gap between the richest and poorest fifth is about ten points in every case.\n\n\n\n\nThe richest fifth of tracts holds 22.5% canopy in the reference and 20.8–23.3% in the three model years; the poorest fifth holds 12.7% and 10.5–13.2%. The gap is 9.8 points in the reference and 10.1, 10.3 and 10.3 points in the model years. Whatever the imagery, Philadelphia’s poorest neighbourhoods have about ten points less canopy.",
+    "crumbs": [
+      "Results",
+      "RQ3: 2019 and 2022"
+    ]
+  },
+  {
+    "objectID": "transfer.html#answer-to-rq3",
+    "href": "transfer.html#answer-to-rq3",
+    "title": "Results: 2019 and 2022",
+    "section": "Answer to RQ3",
+    "text": "Answer to RQ3\nThe model does not transfer reliably to flights taken out of season: its IoU falls by a quarter to a third, and its estimate of canopy shifts by as much as the change it would be asked to detect. The obstacle to monitoring Philadelphia’s canopy with NAIP is therefore not the model but the timing of the flights. Since 2017, the only NAIP flights over the city have fallen outside the leaf-on season, so no canopy change since 2017 can yet be claimed from NAIP.",
+    "crumbs": [
+      "Results",
+      "RQ3: 2019 and 2022"
+    ]
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Methods",
+    "section": "",
+    "text": "A 1 m NAIP pixel covers about 43 of the City’s half-foot pixels. For each 1 km block, I read the native raster with a margin, converted it to two masks (mapped, meaning classes 1–7, and tree, meaning class 1), and averaged each mask onto the 1 m grid. A 1 m pixel was then labelled:\n\ntree if at least half of its mapped native pixels are tree;\nnon-tree if fewer than half are tree;\nignored if less than half of the pixel is mapped, or if the imagery is missing.\n\nThis majority rule keeps the City’s own line between tree and non-tree rather than blurring it, and the ignored class keeps unmapped ground out of both training and scoring. The 10 m fractions from my Sentinel-2 project were never upsampled, because upsampling cannot create 1 m ground truth.\n# tree and mapped fractions on the 1 m grid, by area-weighted averaging\nreproject(mapped.astype(np.float32), valid_frac, ..., resampling=Resampling.average)\nreproject((v == 1).astype(np.float32), tree_frac, ..., resampling=Resampling.average)\nlabel = np.full((TILE, TILE), 255, np.uint8)                 # 255 = ignored\nok = (valid_frac &gt;= 0.5) & (naip != 0).any(0)\nlabel[ok] = (tree_frac[ok] &gt;= 0.5 * valid_frac[ok]).astype(np.uint8)\nChecking alignment. The imagery (EPSG:26918, metres) and the City’s map (EPSG:2272, US survey feet) come from different projections, so a small misregistration could quietly degrade every result. Before training, an automated check shifted the labels by up to 3 m in every direction over a sample of blocks and measured the contrast in greenness between tree and non-tree pixels at each shift. Correctly registered labels should give the sharpest contrast at no shift; the notebook would have stopped had the best shift been more than 1 m away. It passed.",
+    "crumbs": [
+      "Methodology",
+      "Labels, split and model"
+    ]
+  },
+  {
+    "objectID": "methods.html#from-half-foot-classes-to-1-m-labels",
+    "href": "methods.html#from-half-foot-classes-to-1-m-labels",
+    "title": "Methods",
+    "section": "",
+    "text": "A 1 m NAIP pixel covers about 43 of the City’s half-foot pixels. For each 1 km block, I read the native raster with a margin, converted it to two masks (mapped, meaning classes 1–7, and tree, meaning class 1), and averaged each mask onto the 1 m grid. A 1 m pixel was then labelled:\n\ntree if at least half of its mapped native pixels are tree;\nnon-tree if fewer than half are tree;\nignored if less than half of the pixel is mapped, or if the imagery is missing.\n\nThis majority rule keeps the City’s own line between tree and non-tree rather than blurring it, and the ignored class keeps unmapped ground out of both training and scoring. The 10 m fractions from my Sentinel-2 project were never upsampled, because upsampling cannot create 1 m ground truth.\n# tree and mapped fractions on the 1 m grid, by area-weighted averaging\nreproject(mapped.astype(np.float32), valid_frac, ..., resampling=Resampling.average)\nreproject((v == 1).astype(np.float32), tree_frac, ..., resampling=Resampling.average)\nlabel = np.full((TILE, TILE), 255, np.uint8)                 # 255 = ignored\nok = (valid_frac &gt;= 0.5) & (naip != 0).any(0)\nlabel[ok] = (tree_frac[ok] &gt;= 0.5 * valid_frac[ok]).astype(np.uint8)\nChecking alignment. The imagery (EPSG:26918, metres) and the City’s map (EPSG:2272, US survey feet) come from different projections, so a small misregistration could quietly degrade every result. Before training, an automated check shifted the labels by up to 3 m in every direction over a sample of blocks and measured the contrast in greenness between tree and non-tree pixels at each shift. Correctly registered labels should give the sharpest contrast at no shift; the notebook would have stopped had the best shift been more than 1 m away. It passed.",
+    "crumbs": [
+      "Methodology",
+      "Labels, split and model"
+    ]
+  },
+  {
+    "objectID": "methods.html#split",
+    "href": "methods.html#split",
+    "title": "Methods",
+    "section": "A geographic split, made before any patch was cut",
+    "text": "A geographic split, made before any patch was cut\nNeighbouring pixels in an aerial image are nearly identical, and a random split of pixels or patches would let a model be tested on ground it had effectively already seen. I therefore overlaid the city with 1 km blocks, kept the 395 blocks that are at least a quarter labelled, and divided them into training, validation and test sets before cutting any patch. To keep the sets representative, blocks were ranked by canopy share, divided into five strata, and drawn 70 / 15 / 15 within each stratum with a fixed seed. Training patches were cut only from at least 64 m inside training blocks, so no training pixel lies within 64 m of a validation or test pixel.\nClick any block on the map for its set and canopy share.\n\n\n\n\nMake this Notebook Trusted to load map: File -&gt; Trust Notebook\n\n\nFigure 1: The spatial split of 395 blocks of 1 km: 275 training, 60 validation and 60 test blocks.\n\n\n\n\n\nThe three sets of blocks\n\n\nSet\nBlocks\nMean canopy share\nMean share labelled\n\n\n\n\nTraining\n275\n19.3%\n92.6%\n\n\nValidation\n60\n19.3%\n90.3%\n\n\nTest\n60\n17.1%\n93.8%\n\n\n\nThe test set happens to hold slightly less canopy than the others, which makes it a somewhat harder test rather than an easier one.",
+    "crumbs": [
+      "Methodology",
+      "Labels, split and model"
+    ]
+  },
+  {
+    "objectID": "methods.html#the-model",
+    "href": "methods.html#the-model",
+    "title": "Methods",
+    "section": "The model",
+    "text": "The model\nThe U-Net is an encoder–decoder network: the encoder compresses the image into increasingly abstract features, and the decoder expands them back to full resolution, with skip connections that hand fine spatial detail from each encoder level to the matching decoder level. Those connections are what let it draw sharp boundaries, which is exactly what crown edges and isolated street trees require. I used a ResNet-34 encoder pretrained on ImageNet, adapted to take four bands, so that near-infrared, the strongest single signal of healthy foliage, sits alongside red, green and blue.\n\nTraining settings, fixed before any test block was scored\n\n\n\n\n\n\nSetting\nValue\n\n\n\n\nEncoder\nResNet-34, ImageNet weights, 4 input bands\n\n\nPatch size\n256 × 256 pixels (256 m)\n\n\nBatch size; steps per epoch; epochs\n16; 250; 20\n\n\nOptimiser and schedule\nAdamW, weight decay 0.0001; one-cycle learning rate, peak 0.001\n\n\nLoss\nBinary cross-entropy plus soft Dice, both masked to labelled pixels\n\n\nAugmentation\nRandom 90° rotations and horizontal flips\n\n\nNormalisation\nPer-band mean and standard deviation from training blocks only\n\n\nHardware\nMixed precision on a single Google Colab GPU\n\n\n\nThe Dice term rewards overlap with the tree class directly and counteracts the imbalance between the fifth of pixels that are tree and the four-fifths that are not. After each epoch, the model predicted every validation block in full, with its 64 m of context and a horizontal-flip average.",
+    "crumbs": [
+      "Methodology",
+      "Labels, split and model"
+    ]
+  },
+  {
+    "objectID": "methods.html#choosing-settings-on-validation-blocks-only",
+    "href": "methods.html#choosing-settings-on-validation-blocks-only",
+    "title": "Methods",
+    "section": "Choosing settings on validation blocks only",
+    "text": "Choosing settings on validation blocks only\nTwo choices were made, both before any test block was scored. I kept the epoch with the highest validation IoU (epoch 19, IoU 0.774), and chose the decision threshold between 0.30 and 0.70 that maximised validation F1 (0.45). F1 varied by less than 0.01 across that whole range, so the result does not hinge on this choice.\n\n\n\n\n\n\n\n        \n        \n        \n\n\n(a) Training loss and validation tree IoU by epoch. The dotted line marks the selected epoch.\n\n\n\n\n\n\n                            \n                                            \n\n\n(b)\n\n\n\n\n\nFigure 2",
+    "crumbs": [
+      "Methodology",
+      "Labels, split and model"
+    ]
+  },
+  {
+    "objectID": "methods.html#a-simple-baseline",
+    "href": "methods.html#a-simple-baseline",
+    "title": "Methods",
+    "section": "A simple baseline",
+    "text": "A simple baseline\nA deep network should be judged against the simplest method a city analyst might use instead. The baseline is the normalised difference vegetation index, NDVI = (near-infrared − red) / (near-infrared + red), from the same NAIP pixels, with every pixel above a threshold labelled tree. Its threshold was chosen on validation blocks by the same rule (0.26). It therefore has the same information and tuning as the U-Net; it differs only in being unable to use shape, texture or context.",
+    "crumbs": [
+      "Methodology",
+      "Labels, split and model"
+    ]
+  },
+  {
+    "objectID": "methods.html#scoring",
+    "href": "methods.html#scoring",
+    "title": "Methods",
+    "section": "Scoring",
+    "text": "Scoring\nTest blocks were scored once. I report accuracy for the tree class itself (IoU, precision, recall and F1) rather than overall accuracy, which is dominated by the much larger non-tree class: a model that labelled nothing as tree would already score about 0.82. Intervals come from resampling whole test blocks 2,000 times, so they reflect variation between places rather than between pixels. A second training run with a different random seed tested whether the result depends on one fortunate run.",
+    "crumbs": [
+      "Methodology",
+      "Labels, split and model"
+    ]
+  },
+  {
+    "objectID": "introduction.html",
+    "href": "introduction.html",
+    "title": "Introduction",
+    "section": "",
+    "text": "Philadelphia has committed, through the Philly Tree Plan of February 2023, to bringing every neighbourhood to 30% tree cover within thirty years. The City’s own evidence shows the canopy moving the other way: its 2019 Tree Canopy Assessment recorded about a fifth of the city under trees in 2018, after a net loss of roughly 6% since 2008. The only detailed map behind those figures is a half-foot land cover raster built from 2017 aerial imagery, 2018 lidar and planimetric data, and it has not been refreshed since.\nThe aerial photography at the heart of that map is not scarce. The National Agriculture Imagery Program (NAIP) photographs Pennsylvania every few years and releases four-band imagery at 1 m or finer, free of charge. If a model could learn from the City’s map how canopy appears in NAIP, every new flight could become a draft canopy map at a resolution fine enough to see individual street trees. This project builds directly on my earlier Sentinel-2 study, which estimated canopy in 60 m cells from satellite imagery, and moves from estimating fractions in coarse cells to classifying every 1 m pixel.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "introduction.html#the-problem",
+    "href": "introduction.html#the-problem",
+    "title": "Introduction",
+    "section": "",
+    "text": "Philadelphia has committed, through the Philly Tree Plan of February 2023, to bringing every neighbourhood to 30% tree cover within thirty years. The City’s own evidence shows the canopy moving the other way: its 2019 Tree Canopy Assessment recorded about a fifth of the city under trees in 2018, after a net loss of roughly 6% since 2008. The only detailed map behind those figures is a half-foot land cover raster built from 2017 aerial imagery, 2018 lidar and planimetric data, and it has not been refreshed since.\nThe aerial photography at the heart of that map is not scarce. The National Agriculture Imagery Program (NAIP) photographs Pennsylvania every few years and releases four-band imagery at 1 m or finer, free of charge. If a model could learn from the City’s map how canopy appears in NAIP, every new flight could become a draft canopy map at a resolution fine enough to see individual street trees. This project builds directly on my earlier Sentinel-2 study, which estimated canopy in 60 m cells from satellite imagery, and moves from estimating fractions in coarse cells to classifying every 1 m pixel.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "introduction.html#aim-goals-and-research-questions",
+    "href": "introduction.html#aim-goals-and-research-questions",
+    "title": "Introduction",
+    "section": "Aim, goals and research questions",
+    "text": "Aim, goals and research questions\nAim. To test whether deep learning applied to freely available aerial imagery can map Philadelphia’s tree canopy at 1 m reliably enough to support the City’s 30% goal, and whether that capability carries over to later imagery.\nGoals. I set out to:\n\nbuild a reproducible, geographically held-out 1 m training set from 2017 NAIP and the City’s native canopy classes;\ntrain a U-Net and benchmark it against a simple greenness baseline and against my Sentinel-2 models;\ntest the stability of the result across training runs and its transfer to the later NAIP flights available for Philadelphia; and\ntranslate the findings into recommendations for the City’s canopy monitoring.\n\n\nRQ1. How accurately can a U-Net identify tree-canopy pixels in 2017 NAIP imagery, compared with the City’s classified canopy reference, in geographically held-out areas?\nRQ2. How does the U-Net compare with a greenness baseline and with the Sentinel-2 models at 60 m, and is its accuracy stable across training runs?\nRQ3. Does the model hold up on later NAIP flights, and what does it suggest about Philadelphia’s canopy since 2017?",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Mapping Philadelphia’s Tree Canopy with U-Net and Aerial Imagery",
+    "section": "",
+    "text": "0.754\nTree IoU on 60 held-out 1 km blocks\n\n\n0.859\nTree F1, against 0.701 for a tuned greenness threshold\n\n\n4.7 pts\nError at 60 m, against 5.9 for my Sentinel-2 CNN\n\n\n≈10 pts\nCanopy gap between the richest and poorest fifth of tracts, in every year\nThis project tests whether a deep-learning model trained on free aerial photographs can map Philadelphia’s tree canopy pixel by pixel, at 1 m, well enough to support the City’s goal of 30% tree cover in every neighbourhood, and whether the same model still works on later photographs. It builds on my earlier study, which measured canopy from Sentinel-2 satellite imagery in 60 m cells.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#short-answers",
+    "href": "index.html#short-answers",
+    "title": "Mapping Philadelphia’s Tree Canopy with U-Net and Aerial Imagery",
+    "section": "Short answers",
+    "text": "Short answers\n\nRQ1. On 56.3 million labelled pixels in 60 held-out blocks, the U-Net reaches a tree IoU of 0.754 (95% interval 0.72–0.78) and an F1 of 0.859. Its errors sit on crown edges and isolated street trees, and it is least accurate where canopy is sparse. Read more →\nRQ2. A greenness (NDVI) threshold tuned in the same way reaches only 0.540, and the U-Net beats it in all 60 test blocks. A second training run gives 0.750. At 60 m, its error is about a fifth lower than my best Sentinel-2 model’s. Read more →\nRQ3. On the October 2019 and spring 2022 flights, IoU falls to 0.57 and 0.52. Modelled canopy falls by three points since 2017, but the model’s own bias shifts by the same amount, so no change can yet be claimed. Read more →\n\n\n\n\nThe U-Net’s canopy prediction for 2017, summarised from the 1 m mask to 10 m cells.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#how-the-site-is-organised",
+    "href": "index.html#how-the-site-is-organised",
+    "title": "Mapping Philadelphia’s Tree Canopy with U-Net and Aerial Imagery",
+    "section": "How the site is organised",
+    "text": "How the site is organised\n\n\n\nPage\nWhat it covers\n\n\n\n\nIntroduction\nThe problem, the aim, the four goals and the three research questions\n\n\nData\nThe imagery, the City’s reference, how they were collected through APIs, and why 2017, 2019 and 2022 were chosen\n\n\nMethods\nThe 1 m labels, the spatial split, the U-Net, the baseline and how settings were chosen\n\n\nResults: 2017\nRQ1 and RQ2, with interactive maps of every test block\n\n\nResults: 2019 and 2022\nRQ3, with an interactive tract map for each year\n\n\nConclusions\nConclusions, limitations and recommendations\n\n\nCode and reports\nNotebooks, data, the written reports and the slides",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "Data",
+    "section": "",
+    "text": "All data were placed on a single 1 m grid in UTM zone 18N (EPSG:26918), the native projection of the NAIP imagery, so that the image pixels themselves were never resampled.",
+    "crumbs": [
+      "Methodology",
+      "Data and data collection"
+    ]
+  },
+  {
+    "objectID": "data.html#collecting-the-imagery",
+    "href": "data.html#collecting-the-imagery",
+    "title": "Data",
+    "section": "Collecting the imagery",
+    "text": "Collecting the imagery\nNo file was downloaded by hand. The notebooks query the Planetary Computer’s STAC catalogue for every NAIP quarter-quadrangle that touches the city, sign each asset URL, and stream only the window each 1 km block needs. The search for 2017 returned 46 quarter-quads, 28 from Pennsylvania and 18 from New Jersey along the Delaware, flown on eight dates between 11 June and 10 September. Each tile’s identifier and date is saved with the outputs.\ncatalog = pystac_client.Client.open(\"https://planetarycomputer.microsoft.com/api/stac/v1\")\nitems = list(catalog.search(collections=[\"naip\"], bbox=list(bbox_ll),\n                            datetime=\"2017-01-01/2017-12-31\").items())\n# each block is then read through a WarpedVRT on a signed URL,\n# straight onto the 1 m UTM grid with 64 m of surrounding context",
+    "crumbs": [
+      "Methodology",
+      "Data and data collection"
+    ]
+  },
+  {
+    "objectID": "data.html#the-citys-reference-and-what-it-can-and-cannot-tell-us",
+    "href": "data.html#the-citys-reference-and-what-it-can-and-cannot-tell-us",
+    "title": "Data",
+    "section": "The City’s reference and what it can and cannot tell us",
+    "text": "The City’s reference and what it can and cannot tell us\nThe labels come from the Philadelphia Land Cover Raster, which assigns every half-foot pixel of the city to one of seven classes: tree canopy, grass and shrub, bare soil, water, building, road and railroad, or other paved surface. Its metadata lists 2018 lidar, 2017 NAIP four-band imagery, planimetric data and ancillary City data as sources. Two consequences shape how every result on this site should be read.\nFirst, the label is not independent of the input: the map was partly built from the same NAIP photographs that the U-Net sees, so agreement measures how well the U-Net reproduces a classification derived in part from its own imagery. Second, the metadata states that no accuracy assessment was carried out for this dataset, although it was manually reviewed and earlier maps of the same type have reached about 95% overall accuracy. The reference is therefore the best available description of Philadelphia’s canopy, not an error-free one.\n\n\n\nA 1 km block in Northeast Philadelphia: 2017 NAIP in true colour (left) and the City’s tree class converted to the 1 m grid (right).",
+    "crumbs": [
+      "Methodology",
+      "Data and data collection"
+    ]
+  },
+  {
+    "objectID": "data.html#years",
+    "href": "data.html#years",
+    "title": "Data",
+    "section": "Why these years",
+    "text": "Why these years\n2017 was chosen as the training year because it is the NAIP flight from which the City’s reference was built. It is the only year whose imagery and labels describe the same moment, and so the only year on which a model can be trained and scored cleanly. For the later comparison, the Planetary Computer catalogue offers:\n\n\n\nYear\nCovers\nResolution\nFlown\n\n\n\n\n2019\nPhiladelphia (PA)\n0.6 m\n14–24 October (autumn)\n\n\n2022\nPhiladelphia (PA)\n0.6 m\n30 April–17 May (spring)\n\n\n2023\nNew Jersey side only\n0.3 m\nJuly–August\n\n\n\nI found no NAIP over Philadelphia for 2024–2026 in that catalogue. The City’s own 2024 aerial photos have no near-infrared band and were flown in April and May (PASDA), so the model can’t use them.\nFrom these, I selected two years, each for a stated reason. 2019 is the nearest later flight and, unlike 2017, was not used to build the City’s map, so scoring it against the 2018 reference is a partly independent test; it is also within about a year of the 2018 lidar, so real change should be small. 2022 is the most recent flight that covers the city, and so the only basis for asking what has happened since. The 2023 flight covers only the New Jersey side and was excluded. The catalogue also holds Philadelphia flights from 2010, 2013 and 2015, but those predate the reference and lie outside this forward-looking question.\nThe chart below lists every NAIP flight over the city that the catalogue returned. Hover over a bar for its dates and resolution.\n\n\n\n\n\n\n\n        \n        \n        \n\n\n(a) Every NAIP flight over Philadelphia in the Planetary Computer catalogue, placed on one calendar year so that the season of each flight is visible. The shaded band marks full leaf.\n\n\n\n\n\n\n                            \n                                            \n\n\n(b)\n\n\n\n\n\nFigure 1\n\n\n\n\nBoth selected flights differ from 2017 in two ways that matter: their resolution is 0.6 m rather than 1 m (they were averaged onto the 1 m grid), and they were flown outside high summer. The 2019 and 2022 results test how much that matters.",
+    "crumbs": [
+      "Methodology",
+      "Data and data collection"
+    ]
+  },
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Results: 2017",
+    "section": "",
+    "text": "How accurately can a U-Net identify tree-canopy pixels in 2017 NAIP imagery, compared with the City’s classified canopy reference, in geographically held-out areas?\n\nOn all 56.3 million labelled pixels of the 60 test blocks, the U-Net reaches a tree IoU of 0.754 (95% interval 0.72–0.78), precision of 0.835, recall of 0.885 and an F1 of 0.859 (0.84–0.88). An IoU of 0.75 means that, of all pixels either the model or the City calls tree, three-quarters are called tree by both. The model leans slightly towards calling tree: it labels 18.6% of test pixels as tree against the reference’s 17.5%. Put plainly, it misses about one tree pixel in nine, and about one pixel in six that it calls tree is not tree in the City’s map.\n\n\n\n\n\n\n\n        \n        \n        \n\n\n(a) Tree-class accuracy of the U-Net and the NDVI threshold on the 60 test blocks, with 95% block-bootstrap intervals where computed.\n\n\n\n\n\n\n                            \n                                            \n\n\n(b)\n\n\n\n\n\nFigure 1\n\n\n\n\n\n\nPooled figures hide a wide spread between places. The median test-block IoU is 0.69 (interquartile range 0.62–0.77), and much of the spread follows the amount of canopy in a block: in the 19 test blocks with at least 20% canopy the median IoU is 0.82, but in the nine with less than 5% it is 0.52. The map below shows every test block; switch layers to compare the U-Net with the greenness baseline, and click a block for its scores.\n\n\n\n\nMake this Notebook Trusted to load map: File -&gt; Trust Notebook\n\n\nFigure 2: Tree IoU in each of the 60 held-out test blocks. Wooded blocks in the north-west and north-east score highest; sparse blocks in South Philadelphia and along the Delaware score lowest.\n\n\n\n\n\n\n\n\n                            \n                                            \n\n\nFigure 3: Tree IoU in each test block against the block’s reference canopy share. Both methods improve as canopy increases, and the U-Net is higher in every block. Hover for details.\n\n\n\n\nSome of this pattern is the arithmetic of the measure: IoU punishes a few misplaced pixels heavily when the class is rare, and the lowest single value (0.13) belongs to a block with 0.1% canopy. But it is also substantive. The neighbourhoods with the fewest trees, which are also the poorer and more heat-exposed ones, are where the model is least certain.\n\n\n\nIn the three blocks below, the City’s reference and the U-Net’s mask are strikingly similar at a glance. Errors cluster at crown edges, where a 1 m pixel is genuinely mixed; around isolated street trees on rowhouse streets, which are sometimes missed or slightly enlarged; and on rough, green ground that resembles foliage in a summer photograph. Some of what is scored as error is probably not error at all: the reference combines 2017 imagery with 2018 lidar, so a tree felled or pruned between the two dates disagrees with the photograph the U-Net sees.\n\n\n\nTest blocks at the 90th (top), 50th and 10th percentile of IoU: NAIP, City reference, U-Net mask and errors. Green: both tree; red: U-Net only; blue: reference only.",
+    "crumbs": [
+      "Results",
+      "RQ1 and RQ2: 2017"
+    ]
+  },
+  {
+    "objectID": "results.html#rq1",
+    "href": "results.html#rq1",
+    "title": "Results: 2017",
+    "section": "",
+    "text": "How accurately can a U-Net identify tree-canopy pixels in 2017 NAIP imagery, compared with the City’s classified canopy reference, in geographically held-out areas?\n\nOn all 56.3 million labelled pixels of the 60 test blocks, the U-Net reaches a tree IoU of 0.754 (95% interval 0.72–0.78), precision of 0.835, recall of 0.885 and an F1 of 0.859 (0.84–0.88). An IoU of 0.75 means that, of all pixels either the model or the City calls tree, three-quarters are called tree by both. The model leans slightly towards calling tree: it labels 18.6% of test pixels as tree against the reference’s 17.5%. Put plainly, it misses about one tree pixel in nine, and about one pixel in six that it calls tree is not tree in the City’s map.\n\n\n\n\n\n\n\n        \n        \n        \n\n\n(a) Tree-class accuracy of the U-Net and the NDVI threshold on the 60 test blocks, with 95% block-bootstrap intervals where computed.\n\n\n\n\n\n\n                            \n                                            \n\n\n(b)\n\n\n\n\n\nFigure 1\n\n\n\n\n\n\nPooled figures hide a wide spread between places. The median test-block IoU is 0.69 (interquartile range 0.62–0.77), and much of the spread follows the amount of canopy in a block: in the 19 test blocks with at least 20% canopy the median IoU is 0.82, but in the nine with less than 5% it is 0.52. The map below shows every test block; switch layers to compare the U-Net with the greenness baseline, and click a block for its scores.\n\n\n\n\nMake this Notebook Trusted to load map: File -&gt; Trust Notebook\n\n\nFigure 2: Tree IoU in each of the 60 held-out test blocks. Wooded blocks in the north-west and north-east score highest; sparse blocks in South Philadelphia and along the Delaware score lowest.\n\n\n\n\n\n\n\n\n                            \n                                            \n\n\nFigure 3: Tree IoU in each test block against the block’s reference canopy share. Both methods improve as canopy increases, and the U-Net is higher in every block. Hover for details.\n\n\n\n\nSome of this pattern is the arithmetic of the measure: IoU punishes a few misplaced pixels heavily when the class is rare, and the lowest single value (0.13) belongs to a block with 0.1% canopy. But it is also substantive. The neighbourhoods with the fewest trees, which are also the poorer and more heat-exposed ones, are where the model is least certain.\n\n\n\nIn the three blocks below, the City’s reference and the U-Net’s mask are strikingly similar at a glance. Errors cluster at crown edges, where a 1 m pixel is genuinely mixed; around isolated street trees on rowhouse streets, which are sometimes missed or slightly enlarged; and on rough, green ground that resembles foliage in a summer photograph. Some of what is scored as error is probably not error at all: the reference combines 2017 imagery with 2018 lidar, so a tree felled or pruned between the two dates disagrees with the photograph the U-Net sees.\n\n\n\nTest blocks at the 90th (top), 50th and 10th percentile of IoU: NAIP, City reference, U-Net mask and errors. Green: both tree; red: U-Net only; blue: reference only.",
+    "crumbs": [
+      "Results",
+      "RQ1 and RQ2: 2017"
+    ]
+  },
+  {
+    "objectID": "results.html#rq2",
+    "href": "results.html#rq2",
+    "title": "Results: 2017",
+    "section": "RQ2: against a baseline, across runs and against Sentinel-2",
+    "text": "RQ2: against a baseline, across runs and against Sentinel-2\n\nHow does the U-Net compare with a greenness baseline and with the Sentinel-2 models at 60 m, and is its accuracy stable across training runs?\n\nAgainst greenness. A tuned NDVI threshold finds most trees (recall 0.82) but cannot separate them from lawns, parks and playing fields, so a third of what it calls tree is not (precision 0.61). Its IoU of 0.540 is 0.21 below the U-Net’s, and the U-Net is ahead in every one of the 60 test blocks.\nAcross runs. I trained the model a second time with identical data and settings but a different random seed, which changes the decoder’s starting weights, the order of patches and the augmentations. The second run chose the same epoch and threshold on validation blocks and reached a tree IoU of 0.750 and an F1 of 0.857 on the test blocks, within 0.005 of the first run on every measure. The result is a property of the method rather than of one run.\nAgainst my Sentinel-2 models. The two projects share a reference and a city, so they can be compared on common ground. I took every 60 m cell from the Sentinel-2 project that lies wholly inside a U-Net test block (12,709 cells), summed the U-Net’s tree mask over each cell, and compared it, and the Sentinel models’ out-of-fold predictions for the same cells, with the City’s canopy share. None of the three models had been trained on those cells.\n\n\n\n\n                            \n                                            \n\n\nFigure 4: Error in canopy share across 12,709 held-out cells of 60 m. Lower is better.\n\n\n\n\n\nCanopy share in 12,709 held-out cells of 60 m\n\n\nModel\nInput\nRMSE (points)\nMAE (points)\nBias (points)\nR²\n\n\n\n\nU-Net\nNAIP, 1 m\n4.71\n2.45\n+1.11\n0.961\n\n\nCNN\nSentinel-2, 10 m\n5.86\n3.75\n+0.74\n0.939\n\n\nXGBoost\nSentinel-2, 15 features\n6.77\n4.45\n+0.03\n0.918\n\n\n\n\n\n\nCity reference canopy against predicted canopy in each 60 m cell: U-Net (left), Sentinel-2 CNN (centre) and XGBoost (right).\n\n\nThe U-Net’s error is about a fifth lower than the Sentinel CNN’s, and its scatter hugs the diagonal more tightly at low and moderate canopy, where most of Philadelphia lies. The comparison flatters it in one respect, however: because the reference was built partly from the same photographs, the U-Net reproduces a map derived in part from its own input, whereas the Sentinel models had to learn from an independent sensor. In that light, the narrow gap is a strong result for free satellite imagery. The larger gain from aerial imagery is qualitative: the U-Net shows where within a cell the trees stand, which no 10 m model can.",
+    "crumbs": [
+      "Results",
+      "RQ1 and RQ2: 2017"
+    ]
+  },
+  {
+    "objectID": "results.html#a-citywide-1-m-map",
+    "href": "results.html#a-citywide-1-m-map",
+    "title": "Results: 2017",
+    "section": "A citywide 1 m map",
+    "text": "A citywide 1 m map\nApplying the selected model to all 395 blocks gives a citywide 1 m tree mask and a 10 m summary of canopy percentage. It reproduces the familiar geography of Philadelphia’s canopy: dense woodland along the Wissahickon and Pennypack and in Fairmount Park, a lighter scatter through the Northwest and Northeast, and very little across South Philadelphia, the river wards and the industrial Delaware waterfront. Because it includes the training blocks, its accuracy is the held-out figure above, not its agreement with the reference everywhere. Summed to census tracts, it matches the reference with an error of 1.4 points (R² 0.98); the next page maps it tract by tract.\n\n\n\nThe U-Net’s canopy prediction for 2017, summarised from the 1 m mask to 10 m cells.",
+    "crumbs": [
+      "Results",
+      "RQ1 and RQ2: 2017"
+    ]
+  },
+  {
+    "objectID": "conclusions.html",
+    "href": "conclusions.html",
+    "title": "Conclusions",
+    "section": "",
+    "text": "RQ1. A U-Net trained on 2017 NAIP reproduces the City’s canopy map in unseen parts of Philadelphia with a tree IoU of 0.75 and an F1 of 0.86. It is least accurate in the sparsest, most heat-exposed neighbourhoods.\nRQ2. It is far better than a tuned greenness threshold (IoU 0.54) in every test block, stable across training runs (IoU 0.750 on a second run), and about a fifth more accurate than my best Sentinel-2 model at 60 m, while also resolving individual crowns.\nRQ3. On the later flights over the city, flown in October 2019 and in spring 2022, its IoU falls to 0.57 and 0.52. The three-point fall in its citywide canopy estimate since 2017 is matched by the shift in its own bias, so NAIP cannot yet show whether canopy has changed. A ten-point canopy gap between the richest and poorest neighbourhoods persists in every year.\n\nThe practical lesson is that the obstacle to monitoring Philadelphia’s canopy from free aerial imagery is not the model but the timing of the flights. The model works well on leaf-on imagery; the city has simply not been photographed in full leaf since 2017.",
+    "crumbs": [
+      "Conclusions and recommendations"
+    ]
+  },
+  {
+    "objectID": "conclusions.html#conclusions",
+    "href": "conclusions.html#conclusions",
+    "title": "Conclusions",
+    "section": "",
+    "text": "RQ1. A U-Net trained on 2017 NAIP reproduces the City’s canopy map in unseen parts of Philadelphia with a tree IoU of 0.75 and an F1 of 0.86. It is least accurate in the sparsest, most heat-exposed neighbourhoods.\nRQ2. It is far better than a tuned greenness threshold (IoU 0.54) in every test block, stable across training runs (IoU 0.750 on a second run), and about a fifth more accurate than my best Sentinel-2 model at 60 m, while also resolving individual crowns.\nRQ3. On the later flights over the city, flown in October 2019 and in spring 2022, its IoU falls to 0.57 and 0.52. The three-point fall in its citywide canopy estimate since 2017 is matched by the shift in its own bias, so NAIP cannot yet show whether canopy has changed. A ten-point canopy gap between the richest and poorest neighbourhoods persists in every year.\n\nThe practical lesson is that the obstacle to monitoring Philadelphia’s canopy from free aerial imagery is not the model but the timing of the flights. The model works well on leaf-on imagery; the city has simply not been photographed in full leaf since 2017.",
+    "crumbs": [
+      "Conclusions and recommendations"
+    ]
+  },
+  {
+    "objectID": "conclusions.html#limitations",
+    "href": "conclusions.html#limitations",
+    "title": "Conclusions",
+    "section": "Limitations",
+    "text": "Limitations\nEvery accuracy figure on this site measures agreement with a classified map, not with trees on the ground.\n\nLimitations and their effects\n\n\n\n\n\n\nLimitation\nEffect on the results\n\n\n\n\nShared source. The City’s map was produced partly from the same 2017 NAIP photographs the U-Net uses.\nAgreement partly measures reproduction of the City’s classification; it would probably be lower against an independent reference such as field survey or new lidar.\n\n\nReference quality. The metadata reports no accuracy assessment for this dataset.\nErrors in the reference are scored as model errors, so some apparent false positives and negatives may be correct.\n\n\nMixed dates. The label combines 2017 imagery with 2018 lidar.\nTrees removed or planted between the two dates count as disagreements.\n\n\nSpatial dependence. Whole-block splits and a 64 m buffer remove shared pixels, but nearby blocks still resemble one another.\nHeld-out accuracy may be modestly optimistic for places very unlike Philadelphia.\n\n\nLater years are scored against 2018.\nReal change since 2018 is counted as error, so transfer accuracy is a lower bound and change cannot be measured without new labels.\n\n\nSeason and calibration. The later flights differ from 2017 in season, sun angle, resolution and radiometric processing.\nThese effects cannot be separated from one another with the data available.",
+    "crumbs": [
+      "Conclusions and recommendations"
+    ]
+  },
+  {
+    "objectID": "conclusions.html#recommendations",
+    "href": "conclusions.html#recommendations",
+    "title": "Conclusions",
+    "section": "Recommendations",
+    "text": "Recommendations\n\nSecure leaf-on imagery. For change mapping, the City and its partners should obtain four-band imagery, including near-infrared, flown between June and August, either by encouraging leaf-on NAIP collection over Philadelphia or by adding a near-infrared band and a summer acquisition to the City’s own aerial programme.\nRecalibrate with a small labelled sample. Before any new flight is used to measure change, label a few dozen blocks of it, fine-tune or recalibrate the model, and report its accuracy on that flight.\nValidate against an independent reference. Test the model against the City’s next lidar-based map or a sample of photo-interpreted points that share no source with NAIP.\nReport accuracy where it matters most. Publish accuracy separately for low-canopy, heat-vulnerable tracts, and treat small changes there with caution.\nCombine satellite and aerial monitoring. Use annual Sentinel-2 estimates to flag where canopy may be changing, and a NAIP U-Net to map those places at 1 m whenever suitable imagery is flown.\nPrioritise the canopy gap. Whatever the imagery, the poorest neighbourhoods hold about ten points less canopy. The 1 m map can show which streets within them have no trees at all, which is where planting will do the most good.",
+    "crumbs": [
+      "Conclusions and recommendations"
+    ]
+  }
+]

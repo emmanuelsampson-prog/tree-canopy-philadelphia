@@ -1,0 +1,36 @@
+---
+title: "Conclusions"
+subtitle: "What the evidence supports, what it does not, and what the City should do next"
+---
+
+## Conclusions
+
+1. **RQ1.** A U-Net trained on 2017 NAIP reproduces the City's canopy map in unseen parts of Philadelphia with a tree IoU of 0.75 and an F1 of 0.86. It is least accurate in the sparsest, most heat-exposed neighbourhoods.
+2. **RQ2.** It is far better than a tuned greenness threshold (IoU 0.54) in every test block, stable across training runs (IoU 0.750 on a second run), and about a fifth more accurate than my best Sentinel-2 model at 60 m, while also resolving individual crowns.
+3. **RQ3.** On the later flights over the city, flown in October 2019 and in spring 2022, its IoU falls to 0.57 and 0.52. The three-point fall in its citywide canopy estimate since 2017 is matched by the shift in its own bias, so NAIP cannot yet show whether canopy has changed. A ten-point canopy gap between the richest and poorest neighbourhoods persists in every year.
+
+The practical lesson is that the obstacle to monitoring Philadelphia's canopy from free aerial imagery is not the model but the timing of the flights. The model works well on leaf-on imagery; the city has simply not been photographed in full leaf since 2017.
+
+## Limitations
+
+Every accuracy figure on this site measures agreement with a classified map, not with trees on the ground.
+
+| Limitation | Effect on the results |
+|---|---|
+| **Shared source.** The City's map was produced partly from the same 2017 NAIP photographs the U-Net uses. | Agreement partly measures reproduction of the City's classification; it would probably be lower against an independent reference such as field survey or new lidar. |
+| **Reference quality.** The metadata reports no accuracy assessment for this dataset. | Errors in the reference are scored as model errors, so some apparent false positives and negatives may be correct. |
+| **Mixed dates.** The label combines 2017 imagery with 2018 lidar. | Trees removed or planted between the two dates count as disagreements. |
+| **Spatial dependence.** Whole-block splits and a 64 m buffer remove shared pixels, but nearby blocks still resemble one another. | Held-out accuracy may be modestly optimistic for places very unlike Philadelphia. |
+| **Later years are scored against 2018.** | Real change since 2018 is counted as error, so transfer accuracy is a lower bound and change cannot be measured without new labels. |
+| **Season and calibration.** The later flights differ from 2017 in season, sun angle, resolution and radiometric processing. | These effects cannot be separated from one another with the data available. |
+
+: Limitations and their effects {.striped}
+
+## Recommendations
+
+1. **Secure leaf-on imagery.** For change mapping, the City and its partners should obtain four-band imagery, including near-infrared, flown between June and August, either by encouraging leaf-on NAIP collection over Philadelphia or by adding a near-infrared band and a summer acquisition to the City's own aerial programme.
+2. **Recalibrate with a small labelled sample.** Before any new flight is used to measure change, label a few dozen blocks of it, fine-tune or recalibrate the model, and report its accuracy on that flight.
+3. **Validate against an independent reference.** Test the model against the City's next lidar-based map or a sample of photo-interpreted points that share no source with NAIP.
+4. **Report accuracy where it matters most.** Publish accuracy separately for low-canopy, heat-vulnerable tracts, and treat small changes there with caution.
+5. **Combine satellite and aerial monitoring.** Use annual Sentinel-2 estimates to flag where canopy may be changing, and a NAIP U-Net to map those places at 1 m whenever suitable imagery is flown.
+6. **Prioritise the canopy gap.** Whatever the imagery, the poorest neighbourhoods hold about ten points less canopy. The 1 m map can show which streets within them have no trees at all, which is where planting will do the most good.

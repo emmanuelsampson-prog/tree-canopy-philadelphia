@@ -1,0 +1,112 @@
+---
+title: "Methods"
+subtitle: "From half-foot classes to a held-out 1 m test"
+---
+
+## From half-foot classes to 1 m labels
+
+A 1 m NAIP pixel covers about 43 of the City's half-foot pixels. For each 1 km block, I read the native raster with a margin, converted it to two masks (mapped, meaning classes 1–7, and tree, meaning class 1), and averaged each mask onto the 1 m grid. A 1 m pixel was then labelled:
+
+- **tree** if at least half of its mapped native pixels are tree;
+- **non-tree** if fewer than half are tree;
+- **ignored** if less than half of the pixel is mapped, or if the imagery is missing.
+
+This majority rule keeps the City's own line between tree and non-tree rather than blurring it, and the ignored class keeps unmapped ground out of both training and scoring. The 10 m fractions from my Sentinel-2 project were never upsampled, because upsampling cannot create 1 m ground truth.
+
+```{.python}
+# tree and mapped fractions on the 1 m grid, by area-weighted averaging
+reproject(mapped.astype(np.float32), valid_frac, ..., resampling=Resampling.average)
+reproject((v == 1).astype(np.float32), tree_frac, ..., resampling=Resampling.average)
+label = np.full((TILE, TILE), 255, np.uint8)                 # 255 = ignored
+ok = (valid_frac >= 0.5) & (naip != 0).any(0)
+label[ok] = (tree_frac[ok] >= 0.5 * valid_frac[ok]).astype(np.uint8)
+```
+
+**Checking alignment.** The imagery (EPSG:26918, metres) and the City's map (EPSG:2272, US survey feet) come from different projections, so a small misregistration could quietly degrade every result. Before training, an automated check shifted the labels by up to 3 m in every direction over a sample of blocks and measured the contrast in greenness between tree and non-tree pixels at each shift. Correctly registered labels should give the sharpest contrast at no shift; the notebook would have stopped had the best shift been more than 1 m away. It passed.
+
+## A geographic split, made before any patch was cut {#split}
+
+Neighbouring pixels in an aerial image are nearly identical, and a random split of pixels or patches would let a model be tested on ground it had effectively already seen. I therefore overlaid the city with 1 km blocks, kept the 395 blocks that are at least a quarter labelled, and divided them into training, validation and test sets **before** cutting any patch. To keep the sets representative, blocks were ranked by canopy share, divided into five strata, and drawn 70 / 15 / 15 within each stratum with a fixed seed. Training patches were cut only from at least 64 m inside training blocks, so no training pixel lies within 64 m of a validation or test pixel.
+
+Click any block on the map for its set and canopy share.
+
+```{python}
+#| label: fig-split
+#| fig-cap: "The spatial split of 395 blocks of 1 km: 275 training, 60 validation and 60 test blocks."
+import json, folium
+blocks = json.load(open("assets/geo/blocks.geojson"))
+colours = {"train": "#5aae61", "val": "#f1a340", "test": "#2166ac"}
+names = {"train": "Training", "val": "Validation", "test": "Test"}
+m = folium.Map(location=[40.0, -75.13], zoom_start=11, tiles="CartoDB positron", control_scale=True)
+for s in ["train", "val", "test"]:
+    fc = {"type": "FeatureCollection", "features": [f for f in blocks["features"] if f["properties"]["split"] == s]}
+    for f in fc["features"]:
+        f["properties"]["set"] = names[s]
+    folium.GeoJson(fc, name=f"{names[s]} ({len(fc['features'])})",
+                   style_function=lambda f, c=colours[s]: {"fillColor": c, "color": "white", "weight": 0.6, "fillOpacity": 0.55},
+                   highlight_function=lambda f: {"weight": 2, "color": "#000"},
+                   tooltip=folium.GeoJsonTooltip(["block", "set", "canopy"], aliases=["Block", "Set", "Canopy (%)"])).add_to(m)
+folium.LayerControl(collapsed=False).add_to(m)
+m
+```
+
+| Set | Blocks | Mean canopy share | Mean share labelled |
+|---|---|---|---|
+| Training | 275 | 19.3% | 92.6% |
+| Validation | 60 | 19.3% | 90.3% |
+| Test | 60 | 17.1% | 93.8% |
+
+: The three sets of blocks {.striped}
+
+The test set happens to hold slightly less canopy than the others, which makes it a somewhat harder test rather than an easier one.
+
+## The model
+
+The U-Net is an encoder–decoder network: the encoder compresses the image into increasingly abstract features, and the decoder expands them back to full resolution, with skip connections that hand fine spatial detail from each encoder level to the matching decoder level. Those connections are what let it draw sharp boundaries, which is exactly what crown edges and isolated street trees require. I used a ResNet-34 encoder pretrained on ImageNet, adapted to take four bands, so that near-infrared, the strongest single signal of healthy foliage, sits alongside red, green and blue.
+
+| Setting | Value |
+|---|---|
+| Encoder | ResNet-34, ImageNet weights, 4 input bands |
+| Patch size | 256 × 256 pixels (256 m) |
+| Batch size; steps per epoch; epochs | 16; 250; 20 |
+| Optimiser and schedule | AdamW, weight decay 0.0001; one-cycle learning rate, peak 0.001 |
+| Loss | Binary cross-entropy plus soft Dice, both masked to labelled pixels |
+| Augmentation | Random 90° rotations and horizontal flips |
+| Normalisation | Per-band mean and standard deviation from training blocks only |
+| Hardware | Mixed precision on a single Google Colab GPU |
+
+: Training settings, fixed before any test block was scored {.striped}
+
+The Dice term rewards overlap with the tree class directly and counteracts the imbalance between the fifth of pixels that are tree and the four-fifths that are not. After each epoch, the model predicted every validation block in full, with its 64 m of context and a horizontal-flip average.
+
+## Choosing settings on validation blocks only
+
+Two choices were made, both before any test block was scored. I kept the **epoch** with the highest validation IoU (epoch 19, IoU 0.774), and chose the **decision threshold** between 0.30 and 0.70 that maximised validation F1 (0.45). F1 varied by less than 0.01 across that whole range, so the result does not hinge on this choice.
+
+```{python}
+#| label: fig-training
+#| fig-cap: "Training loss and validation tree IoU by epoch. The dotted line marks the selected epoch."
+import pandas as pd, plotly.graph_objects as go
+from plotly.subplots import make_subplots
+h = pd.read_csv("data/results/training_history.csv")
+loss_col = [c for c in h.columns if "loss" in c][0]
+iou_col = [c for c in h.columns if "iou" in c][0]
+fig = make_subplots(specs=[[{"secondary_y": True}]])
+fig.add_trace(go.Scatter(x=h.epoch, y=h[loss_col], name="Training loss", mode="lines+markers", line=dict(color="#7f7f7f")), secondary_y=False)
+fig.add_trace(go.Scatter(x=h.epoch, y=h[iou_col], name="Validation tree IoU", mode="lines+markers", line=dict(color="#1b7837")), secondary_y=True)
+fig.add_vline(x=19, line_dash="dot", line_color="#000")
+fig.update_layout(template="simple_white", height=360, hovermode="x unified", margin=dict(l=10, r=10, t=10, b=10),
+                  legend=dict(orientation="h", y=-0.2))
+fig.update_xaxes(title="Epoch")
+fig.update_yaxes(title_text="Training loss", secondary_y=False)
+fig.update_yaxes(title_text="Validation tree IoU", secondary_y=True)
+fig.show()
+```
+
+## A simple baseline
+
+A deep network should be judged against the simplest method a city analyst might use instead. The baseline is the normalised difference vegetation index, NDVI = (near-infrared − red) / (near-infrared + red), from the same NAIP pixels, with every pixel above a threshold labelled tree. Its threshold was chosen on validation blocks by the same rule (0.26). It therefore has the same information and tuning as the U-Net; it differs only in being unable to use shape, texture or context.
+
+## Scoring
+
+Test blocks were scored once. I report accuracy for the tree class itself (IoU, precision, recall and F1) rather than overall accuracy, which is dominated by the much larger non-tree class: a model that labelled nothing as tree would already score about 0.82. Intervals come from resampling whole test blocks 2,000 times, so they reflect variation between places rather than between pixels. A second training run with a different random seed tested whether the result depends on one fortunate run.

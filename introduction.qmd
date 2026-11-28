@@ -1,0 +1,30 @@
+---
+title: "Introduction"
+subtitle: "The problem, the aim and the three research questions"
+---
+
+## The problem
+
+Philadelphia has committed, through the Philly Tree Plan of February 2023, to bringing every neighbourhood to 30% tree cover within thirty years. The City's own evidence shows the canopy moving the other way: its 2019 Tree Canopy Assessment recorded about a fifth of the city under trees in 2018, after a net loss of roughly 6% since 2008. The only detailed map behind those figures is a half-foot land cover raster built from 2017 aerial imagery, 2018 lidar and planimetric data, and it has not been refreshed since.
+
+The aerial photography at the heart of that map is not scarce. The National Agriculture Imagery Program (NAIP) photographs Pennsylvania every few years and releases four-band imagery at 1 m or finer, free of charge. If a model could learn from the City's map how canopy appears in NAIP, every new flight could become a draft canopy map at a resolution fine enough to see individual street trees. This project builds directly on my earlier [Sentinel-2 study](resources.qmd#earlier-work), which estimated canopy in 60 m cells from satellite imagery, and moves from estimating fractions in coarse cells to classifying every 1 m pixel.
+
+## Aim, goals and research questions
+
+**Aim.** To test whether deep learning applied to freely available aerial imagery can map Philadelphia's tree canopy at 1 m reliably enough to support the City's 30% goal, and whether that capability carries over to later imagery.
+
+**Goals.** I set out to:
+
+1. build a reproducible, geographically held-out 1 m training set from 2017 NAIP and the City's native canopy classes;
+2. train a U-Net and benchmark it against a simple greenness baseline and against my Sentinel-2 models;
+3. test the stability of the result across training runs and its transfer to the later NAIP flights available for Philadelphia; and
+4. translate the findings into recommendations for the City's canopy monitoring.
+
+::: {.rq}
+**RQ1.** How accurately can a U-Net identify tree-canopy pixels in 2017 NAIP imagery, compared with the City's classified canopy reference, in geographically held-out areas?
+
+**RQ2.** How does the U-Net compare with a greenness baseline and with the Sentinel-2 models at 60 m, and is its accuracy stable across training runs?
+
+**RQ3.** Does the model hold up on later NAIP flights, and what does it suggest about Philadelphia's canopy since 2017?
+:::
+

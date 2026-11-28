@@ -1,0 +1,54 @@
+---
+title: "Mapping Philadelphia's Tree Canopy with U-Net and Aerial Imagery"
+subtitle: "Pixel-level segmentation of NAIP aerial imagery, tested against the City's canopy map in held-out areas and on later flights"
+author: "Emmanuel Amissah Sampson"
+date: "1 December 2026"
+toc: false
+
+---
+
+::: {.kpis}
+::: {.kpi}
+[0.754]{.v}
+
+[Tree IoU on 60 held-out 1 km blocks]{.l}
+:::
+::: {.kpi}
+[0.859]{.v}
+
+[Tree F1, against 0.701 for a tuned greenness threshold]{.l}
+:::
+::: {.kpi}
+[4.7 pts]{.v}
+
+[Error at 60 m, against 5.9 for my Sentinel-2 CNN]{.l}
+:::
+::: {.kpi}
+[≈10 pts]{.v}
+
+[Canopy gap between the richest and poorest fifth of tracts, in every year]{.l}
+:::
+:::
+
+This project tests whether a deep-learning model trained on free aerial photographs can map Philadelphia's tree canopy pixel by pixel, at 1 m, well enough to support the City's goal of 30% tree cover in every neighbourhood, and whether the same model still works on later photographs. It builds on my earlier study, which measured canopy from Sentinel-2 satellite imagery in 60 m cells.
+
+## Short answers
+
+- **RQ1.** On 56.3 million labelled pixels in 60 held-out blocks, the U-Net reaches a tree IoU of 0.754 (95% interval 0.72–0.78) and an F1 of 0.859. Its errors sit on crown edges and isolated street trees, and it is least accurate where canopy is sparse. [Read more →](results.qmd#rq1)
+- **RQ2.** A greenness (NDVI) threshold tuned in the same way reaches only 0.540, and the U-Net beats it in all 60 test blocks. A second training run gives 0.750. At 60 m, its error is about a fifth lower than my best Sentinel-2 model's. [Read more →](results.qmd#rq2)
+- **RQ3.** On the October 2019 and spring 2022 flights, IoU falls to 0.57 and 0.52. Modelled canopy falls by three points since 2017, but the model's own bias shifts by the same amount, so no change can yet be claimed. [Read more →](transfer.qmd)
+
+![The U-Net's canopy prediction for 2017, summarised from the 1 m mask to 10 m cells.](assets/img/citywide_unet_canopy.jpg){width=85%}
+
+## How the site is organised
+
+
+| Page | What it covers |
+|---|---|
+| [Introduction](introduction.qmd) | The problem, the aim, the four goals and the three research questions |
+| [Data](data.qmd) | The imagery, the City's reference, how they were collected through APIs, and why 2017, 2019 and 2022 were chosen |
+| [Methods](methods.qmd) | The 1 m labels, the spatial split, the U-Net, the baseline and how settings were chosen |
+| [Results: 2017](results.qmd) | RQ1 and RQ2, with interactive maps of every test block |
+| [Results: 2019 and 2022](transfer.qmd) | RQ3, with an interactive tract map for each year |
+| [Conclusions](conclusions.qmd) | Conclusions, limitations and recommendations |
+| [Code and reports](resources.qmd) | Notebooks, data, the written reports and the slides |

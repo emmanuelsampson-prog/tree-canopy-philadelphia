@@ -1,0 +1,82 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - introduction.qmd
+    - data.qmd
+    - methods.qmd
+    - results.qmd
+    - transfer.qmd
+    - conclusions.qmd
+    - resources.qmd
+
+execute:
+  echo: true
+  warning: false
+  freeze: auto
+
+website:
+  title: "Philadelphia Tree Canopy"
+  site-url: "https://emmanuelsampson-prog.github.io/tree-canopy-philadelphia/"
+  repo-url: "https://github.com/emmanuelsampson-prog/tree-canopy-philadelphia"
+  page-navigation: true
+  back-to-top-navigation: true
+  repo-actions: [source]
+  sidebar:
+    logo: "assets/img/logo.jpg"
+    pinned: true
+    align: center
+    style: "docked"
+    search: true
+    collapse-level: 2
+    tools:
+      - icon: globe
+        href: https://emmanuelsampson-prog.github.io/
+        text: "My website"
+      - icon: github
+        href: https://github.com/emmanuelsampson-prog/tree-canopy-philadelphia
+        text: "View on GitHub"
+      - icon: envelope
+        href: "mailto:sampsone@upenn.edu"
+        text: "Contact me"
+    contents:
+      - href: index.qmd
+        text: Home
+      - href: introduction.qmd
+        text: Introduction
+      - section: Methodology
+        contents:
+          - href: data.qmd
+            text: Data and data collection
+          - href: methods.qmd
+            text: Labels, split and model
+      - section: Results
+        contents:
+          - href: results.qmd
+            text: "RQ1 and RQ2: 2017"
+          - href: transfer.qmd
+            text: "RQ3: 2019 and 2022"
+      - href: conclusions.qmd
+        text: Conclusions and recommendations
+      - href: resources.qmd
+        text: Code, reports and references
+  page-footer:
+    left: "© 2026 Emmanuel Amissah Sampson · MUSA 6950 AI for Urban Sustainability · Stuart Weitzman School of Design, University of Pennsylvania"
+    right: "Built with [Quarto](https://quarto.org/)"
+
+format:
+  html:
+    theme: [litera, assets/site.scss]
+    toc: true
+    toc-depth: 2
+    toc-title: "On this page"
+    fig-align: center
+    code-fold: true
+    code-copy: true
+    code-overflow: wrap
+    code-summary: "Show code"
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">

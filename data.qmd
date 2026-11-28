@@ -1,0 +1,80 @@
+---
+title: "Data"
+subtitle: "What the model sees, what it is scored against, and why these years"
+---
+
+All data were placed on a single 1 m grid in UTM zone 18N (EPSG:26918), the native projection of the NAIP imagery, so that the image pixels themselves were never resampled.
+
+| Dataset | Period | Role | Source and access |
+|---|---|---|---|
+| NAIP aerial imagery, 4 bands, 1 m | Flown 11 June–10 September 2017 | Model input | USDA Farm Service Agency, via the Microsoft Planetary Computer STAC API |
+| Philadelphia Land Cover Raster, 7 classes, 0.5 ft | 2017 NAIP, 2018 lidar, planimetric data | Labels: tree against non-tree | City of Philadelphia, via PASDA; streamed and checksum-verified |
+| NAIP aerial imagery, 4 bands, 0.6 m | Flown October 2019 and April–May 2022 | Transfer test and change estimate (RQ3) | Planetary Computer STAC API |
+| Census tracts and household income | 2018 TIGER/Line; ACS 2014–2018 | City boundary, block selection and canopy by income | U.S. Census Bureau API |
+| Sentinel-2 project results | 2018 imagery, five spatial folds | Benchmark at 60 m (RQ2) | My earlier project, read but never altered |
+
+: Datasets and their role in the study {.striped}
+
+## Collecting the imagery
+
+No file was downloaded by hand. The notebooks query the Planetary Computer's STAC catalogue for every NAIP quarter-quadrangle that touches the city, sign each asset URL, and stream only the window each 1 km block needs. The search for 2017 returned 46 quarter-quads, 28 from Pennsylvania and 18 from New Jersey along the Delaware, flown on eight dates between 11 June and 10 September. Each tile's identifier and date is saved with the outputs.
+
+```{.python}
+catalog = pystac_client.Client.open("https://planetarycomputer.microsoft.com/api/stac/v1")
+items = list(catalog.search(collections=["naip"], bbox=list(bbox_ll),
+                            datetime="2017-01-01/2017-12-31").items())
+# each block is then read through a WarpedVRT on a signed URL,
+# straight onto the 1 m UTM grid with 64 m of surrounding context
+```
+
+## The City's reference and what it can and cannot tell us
+
+The labels come from the Philadelphia Land Cover Raster, which assigns every half-foot pixel of the city to one of seven classes: tree canopy, grass and shrub, bare soil, water, building, road and railroad, or other paved surface. Its metadata lists 2018 lidar, 2017 NAIP four-band imagery, planimetric data and ancillary City data as sources. Two consequences shape how every result on this site should be read.
+
+First, the label is not independent of the input: the map was partly built from the same NAIP photographs that the U-Net sees, so agreement measures how well the U-Net reproduces a classification derived in part from its own imagery. Second, the metadata states that no accuracy assessment was carried out for this dataset, although it was manually reviewed and earlier maps of the same type have reached about 95% overall accuracy. The reference is therefore the best available description of Philadelphia's canopy, not an error-free one.
+
+![A 1 km block in Northeast Philadelphia: 2017 NAIP in true colour (left) and the City's tree class converted to the 1 m grid (right).](assets/img/naip_and_label.jpg){width=80%}
+
+## Why these years {#years}
+
+**2017** was chosen as the training year because it is the NAIP flight from which the City's reference was built. It is the only year whose imagery and labels describe the same moment, and so the only year on which a model can be trained and scored cleanly. For the later comparison, the Planetary Computer catalogue offers:
+
+| Year | Covers | Resolution | Flown |
+|---|---|---|---|
+| 2019 | Philadelphia (PA) | 0.6 m | 14–24 October (autumn) |
+| 2022 | Philadelphia (PA) | 0.6 m | 30 April–17 May (spring) |
+| 2023 | New Jersey side only | 0.3 m | July–August |
+
+I found no NAIP over Philadelphia for 2024–2026 in that catalogue. The City's own 2024 aerial photos have no near-infrared band and were flown in April and May [(PASDA)](https://geo.btaa.org/catalog/pasda-7031), so the model can't use them.
+
+From these, I selected two years, each for a stated reason. **2019** is the nearest later flight and, unlike 2017, was not used to build the City's map, so scoring it against the 2018 reference is a partly independent test; it is also within about a year of the 2018 lidar, so real change should be small. **2022** is the most recent flight that covers the city, and so the only basis for asking what has happened since. The 2023 flight covers only the New Jersey side and was excluded. The catalogue also holds Philadelphia flights from 2010, 2013 and 2015, but those predate the reference and lie outside this forward-looking question.
+
+The chart below lists every NAIP flight over the city that the catalogue returned. Hover over a bar for its dates and resolution.
+
+```{python}
+#| label: fig-catalogue
+#| fig-cap: "Every NAIP flight over Philadelphia in the Planetary Computer catalogue, placed on one calendar year so that the season of each flight is visible. The shaded band marks full leaf."
+import json, pandas as pd, plotly.express as px
+cat = pd.DataFrame(json.load(open("data/years/years_results.json"))["naip_catalogue"])
+cat["first"] = pd.to_datetime(cat["first"]); cat["last"] = pd.to_datetime(cat["last"]) + pd.Timedelta(days=1)
+# plot every flight on a common calendar year so the season of each is visible
+cat["start"] = cat["first"].map(lambda d: d.replace(year=2000)); cat["end"] = cat["last"].map(lambda d: d.replace(year=2000))
+cat["State"] = cat.state.map({"pa": "Pennsylvania (Philadelphia)", "nj": "New Jersey"})
+cat["Use"] = ["Training (2017)" if (y == 2017) else ("Transfer test" if (y in (2019, 2022) and s == "pa") else "Not used")
+              for y, s in zip(cat.year, cat.state)]
+cat["label"] = cat.year.astype(str) + " " + cat.state.str.upper()
+cat["window"] = cat["first"].dt.strftime("%d %b") + " – " + (cat["last"] - pd.Timedelta(days=1)).dt.strftime("%d %b %Y")
+cat["resolution"] = cat.gsd_m.map(lambda g: f"{g:g} m")
+fig = px.timeline(cat.sort_values(["year", "state"]), x_start="start", x_end="end", y="label", color="Use",
+                  color_discrete_map={"Training (2017)": "#1b7837", "Transfer test": "#5aae61", "Not used": "#bdbdbd"},
+                  hover_data={"window": True, "resolution": True, "tiles": True, "start": False, "end": False, "label": False})
+fig.update_traces(width=0.6)
+fig.update_yaxes(title=None, autorange="reversed")
+fig.update_xaxes(title=None, range=["2000-03-01", "2000-11-30"], tickformat="%b")
+fig.add_vrect(x0="2000-06-01", x1="2000-08-31", fillcolor="#1b7837", opacity=0.07, line_width=0, annotation_text="Full leaf (June–August)", annotation_position="top left")
+fig.update_layout(height=430, template="simple_white", legend_title_text="", margin=dict(l=10, r=10, t=10, b=10),
+                  legend=dict(orientation="h", y=-0.12))
+fig.show()
+```
+
+Both selected flights differ from 2017 in two ways that matter: their resolution is 0.6 m rather than 1 m (they were averaged onto the 1 m grid), and they were flown outside high summer. The [2019 and 2022 results](transfer.qmd) test how much that matters.

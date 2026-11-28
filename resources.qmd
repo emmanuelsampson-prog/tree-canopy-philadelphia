@@ -1,0 +1,52 @@
+---
+title: "Code and reports"
+subtitle: "Everything needed to check or rerun the work"
+---
+
+## Repository
+
+All code, notebooks, results and documents are in the public repository [emmanuelsampson-prog/tree-canopy-philadelphia](https://github.com/emmanuelsampson-prog/tree-canopy-philadelphia).
+
+| Folder | Contents |
+|---|---|
+| `notebooks/` | The two analysis notebooks, with their outputs |
+| `data/results/` | 2017 results: block split, per-block test scores, training history, 60 m comparison, NAIP tiles used, band statistics and the full results summary |
+| `data/years/` | 2019 and 2022 results: transfer scores, the second training run, the NAIP catalogue by year and canopy by tract and year |
+| `assets/geo/` | Block and tract boundaries with results attached, used by the interactive maps |
+| `reports/` | The submission report, the full report and the slides (PDF) |
+| `docs/` | The rendered website |
+
+## Notebooks
+
+Both notebooks run on Google Colab with a single GPU and write to their own run folder, so the earlier Sentinel-2 run is only ever read. Every stage saves its output and resumes after an interruption.
+
+- **`11_unet_naip.ipynb`**: queries NAIP through the STAC API, builds the 1 m labels and blocks, checks alignment, makes the spatial split, trains the U-Net, chooses the epoch and threshold on validation blocks, scores the test blocks and the NDVI baseline, runs the 60 m comparison with the Sentinel-2 models, and writes the citywide map.
+- **`12_naip_years.ipynb`**: repeats training with a second seed, lists every NAIP year in the catalogue, reads the 2019 and 2022 flights, chooses their settings on validation blocks, scores them on test blocks, and summarises canopy by year, tract and income.
+
+The large rasters (the 1 m mask and the trained weights) are not stored in the repository; the notebooks regenerate them.
+
+## Reports and slides
+
+- [Submission report (PDF)](reports/Submission_Report_Tree_Canopy_UNet.pdf)
+- [Full report (PDF)](reports/Full_Report_Tree_Canopy_UNet.pdf)
+- [Presentation slides (PDF)](reports/Presentation_Tree_Canopy_UNet.pdf)
+
+## Earlier work {#earlier-work}
+
+This project builds on my earlier study, *Seeing Philadelphia's Trees from Space*, which estimated canopy in 60 m cells from free Sentinel-2 imagery with XGBoost and a convolutional network, evaluated on five spatial folds. Its out-of-fold predictions are the Sentinel-2 benchmark used for RQ2.
+
+## References
+
+1. O'Neil-Dunne, J. (2019). *Tree Canopy Assessment: Philadelphia, PA.* University of Vermont Spatial Analysis Laboratory for the City of Philadelphia. <https://www.phila.gov/media/20200210173518/Tree-Canopy-Assessment-Report-12-03-19.pdf>
+2. WHYY (2023, 23 February). After years of work, Philly releases final plan to increase the city's tree canopy. <https://whyy.org/articles/philly-final-plan-increase-tree-canopy/>
+3. City of Philadelphia. Philadelphia Land Cover Raster 2018, full metadata, via PASDA. <https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PhiladelphiaLandCoverRaster2018.xml>
+4. USDA Farm Service Agency. National Agriculture Imagery Program 2017, Pennsylvania, metadata, via PASDA. <https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2017.xml>
+5. Microsoft Planetary Computer. National Agriculture Imagery Program (NAIP). <https://planetarycomputer.microsoft.com/dataset/naip>
+6. City of Philadelphia. Aerial Photography 2024, tile index, via PASDA. <https://geo.btaa.org/catalog/pasda-7031>
+7. Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. *MICCAI 2015*, LNCS 9351, 234–241.
+8. He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. *Proceedings of CVPR 2016*, 770–778.
+9. Iakubovskii, P. (2019). Segmentation Models PyTorch. <https://github.com/qubvel-org/segmentation_models.pytorch>
+10. Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, 40(8), 913–929.
+11. Loshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. *ICLR 2019*.
+12. Milletari, F., Navab, N., & Ahmadi, S.-A. (2016). V-Net: Fully convolutional neural networks for volumetric medical image segmentation. *3DV 2016*, 565–571.
+13. U.S. Census Bureau. American Community Survey 2014–2018 5-year estimates and TIGER/Line census tracts. <https://www.census.gov/data/developers/data-sets/acs-5year.html>

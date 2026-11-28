@@ -1,0 +1,9 @@
+.quarto/
+_freeze/
+__pycache__/
+.ipynb_checkpoints/
+*.tif
+*.pt
+.DS_Store
+
+/.quarto/
