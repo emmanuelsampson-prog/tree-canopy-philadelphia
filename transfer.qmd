@@ -86,7 +86,8 @@ What does persist across the years is the pattern between neighbourhoods. Use th
 import folium, branca.colormap as cm
 cmap = cm.StepColormap(["#f7fcf5", "#c7e9c0", "#74c476", "#31a354", "#006d2c", "#00441b"],
                        index=[0, 5, 10, 15, 20, 30, 70], vmin=0, vmax=70, caption="Tree canopy (% of mapped area)")
-m = folium.Map(location=[40.0, -75.13], zoom_start=11, tiles="CartoDB positron", control_scale=True)
+m = folium.Map(location=[40.0, -75.13], zoom_start=11, tiles=None, control_scale=True, height=520)
+folium.TileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", attr="&copy; OpenStreetMap contributors &copy; CARTO", name="Base map", control=False, subdomains="abcd", max_zoom=19).add_to(m)
 for i, (field, name) in enumerate([("ref_2018", "City reference (2018)"), ("unet_2017", "U-Net, 2017 flight"),
                                    ("unet_2019", "U-Net, 2019 flight"), ("unet_2022", "U-Net, 2022 flight")]):
     fg = folium.FeatureGroup(name=name, overlay=False, show=(i == 0))
