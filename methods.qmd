@@ -37,8 +37,8 @@ import json, folium
 blocks = json.load(open("assets/geo/blocks.geojson"))
 colours = {"train": "#5aae61", "val": "#f1a340", "test": "#2166ac"}
 names = {"train": "Training", "val": "Validation", "test": "Test"}
-m = folium.Map(location=[40.0, -75.13], zoom_start=11, tiles=None, control_scale=True, height=520)
-folium.TileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", attr="&copy; OpenStreetMap contributors &copy; CARTO", name="Base map", control=False, subdomains="abcd", max_zoom=19).add_to(m)
+m = folium.Map(location=[40.0, -75.13], zoom_start=11, tiles=None, control_scale=True)
+folium.TileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", attr="Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors", name="Base map", control=False, max_zoom=16).add_to(m)
 for s in ["train", "val", "test"]:
     fc = {"type": "FeatureCollection", "features": [f for f in blocks["features"] if f["properties"]["split"] == s]}
     for f in fc["features"]:
