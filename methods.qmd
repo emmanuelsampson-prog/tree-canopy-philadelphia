@@ -33,6 +33,9 @@ Click any block on the map for its set and canopy share.
 ```{python}
 #| label: fig-split
 #| fig-cap: "The spatial split of 395 blocks of 1 km: 275 training, 60 validation and 60 test blocks."
+from IPython.display import HTML, display
+def show_fig(fig):
+    display(HTML(fig.to_html(full_html=False, include_plotlyjs="cdn", config={"displaylogo": False, "responsive": True})))
 import json, folium
 blocks = json.load(open("assets/geo/blocks.geojson"))
 colours = {"train": "#5aae61", "val": "#f1a340", "test": "#2166ac"}
@@ -102,7 +105,7 @@ fig.update_layout(template="simple_white", height=360, hovermode="x unified", ma
 fig.update_xaxes(title="Epoch")
 fig.update_yaxes(title_text="Training loss", secondary_y=False)
 fig.update_yaxes(title_text="Validation tree IoU", secondary_y=True)
-fig.show()
+show_fig(fig)
 ```
 
 ## A simple baseline

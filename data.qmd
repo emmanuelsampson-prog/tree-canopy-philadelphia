@@ -54,6 +54,9 @@ The chart below lists every NAIP flight over the city that the catalogue returne
 ```{python}
 #| label: fig-catalogue
 #| fig-cap: "Every NAIP flight over Philadelphia in the Planetary Computer catalogue, placed on one calendar year so that the season of each flight is visible. The shaded band marks full leaf."
+from IPython.display import HTML, display
+def show_fig(fig):
+    display(HTML(fig.to_html(full_html=False, include_plotlyjs="cdn", config={"displaylogo": False, "responsive": True})))
 import json, pandas as pd, plotly.express as px
 cat = pd.DataFrame(json.load(open("data/years/years_results.json"))["naip_catalogue"])
 cat["first"] = pd.to_datetime(cat["first"]); cat["last"] = pd.to_datetime(cat["last"]) + pd.Timedelta(days=1)
@@ -69,12 +72,13 @@ fig = px.timeline(cat.sort_values(["year", "state"]), x_start="start", x_end="en
                   color_discrete_map={"Training (2017)": "#1b7837", "Transfer test": "#5aae61", "Not used": "#bdbdbd"},
                   hover_data={"window": True, "resolution": True, "tiles": True, "start": False, "end": False, "label": False})
 fig.update_traces(width=0.6)
-fig.update_yaxes(title=None, autorange="reversed")
+order = list(cat.sort_values(["year", "state"], ascending=[True, False]).label)
+fig.update_yaxes(title=None, categoryorder="array", categoryarray=order[::-1])
 fig.update_xaxes(title=None, range=["2000-03-01", "2000-11-30"], tickformat="%b")
 fig.add_vrect(x0="2000-06-01", x1="2000-08-31", fillcolor="#1b7837", opacity=0.07, line_width=0, annotation_text="Full leaf (June–August)", annotation_position="top left")
 fig.update_layout(height=430, template="simple_white", legend_title_text="", margin=dict(l=10, r=10, t=10, b=10),
                   legend=dict(orientation="h", y=-0.12))
-fig.show()
+show_fig(fig)
 ```
 
 Both selected flights differ from 2017 in two ways that matter: their resolution is 0.6 m rather than 1 m (they were averaged onto the 1 m grid), and they were flown outside high summer. The [2019 and 2022 results](transfer.qmd) test how much that matters.
