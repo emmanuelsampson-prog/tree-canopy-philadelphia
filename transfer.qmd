@@ -101,6 +101,7 @@ for i, (field, name) in enumerate([("ref_2018", "City reference (2018)"), ("unet
     fg.add_to(m)
 cmap.add_to(m)
 folium.LayerControl(collapsed=False).add_to(m)
+m.fit_bounds([[39.867, -75.280], [40.138, -74.956]])
 m
 ```
 

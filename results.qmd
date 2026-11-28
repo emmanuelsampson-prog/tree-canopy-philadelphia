@@ -56,6 +56,7 @@ for field, name, show in [("unet_iou", "U-Net IoU", True), ("ndvi_iou", "NDVI th
                                       aliases=["Block", "Reference canopy (%)", "U-Net IoU", "U-Net F1", "NDVI IoU"])).add_to(m)
 cmap.add_to(m)
 folium.LayerControl(collapsed=False).add_to(m)
+m.fit_bounds([[39.867, -75.280], [40.138, -74.956]])
 m
 ```
 

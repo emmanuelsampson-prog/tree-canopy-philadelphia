@@ -48,6 +48,7 @@ for s in ["train", "val", "test"]:
                    highlight_function=lambda f: {"weight": 2, "color": "#000"},
                    tooltip=folium.GeoJsonTooltip(["block", "set", "canopy"], aliases=["Block", "Set", "Canopy (%)"])).add_to(m)
 folium.LayerControl(collapsed=False).add_to(m)
+m.fit_bounds([[39.867, -75.280], [40.138, -74.956]])
 m
 ```
 
