@@ -82,7 +82,7 @@ Some of this pattern is the arithmetic of the measure: IoU punishes a few mispla
 
 In the three blocks below, the City's reference and the U-Net's mask are strikingly similar at a glance. Errors cluster at **crown edges**, where a 1 m pixel is genuinely mixed; around **isolated street trees** on rowhouse streets, which are sometimes missed or slightly enlarged; and on **rough, green ground** that resembles foliage in a summer photograph. Some of what is scored as error is probably not error at all: the reference combines 2017 imagery with 2018 lidar, so a tree felled or pruned between the two dates disagrees with the photograph the U-Net sees.
 
-![Test blocks at the 90th (top), 50th and 10th percentile of IoU: NAIP, City reference, U-Net mask and errors. Green: both tree; red: U-Net only; blue: reference only.](assets/img/error_examples.jpg)
+![Test blocks at the 90th (top), 50th and 10th percentile of IoU: NAIP, City reference, U-Net mask and errors. Green: both tree; red: U-Net only; blue: reference only.](assets/img/error_examples.jpg){#fig-error-examples}
 
 ## RQ2: against a baseline, across runs and against Sentinel-2 {#rq2}
 
@@ -117,7 +117,7 @@ show_fig(fig)
 
 : Canopy share in 12,709 held-out cells of 60 m {.striped}
 
-![City reference canopy against predicted canopy in each 60 m cell: U-Net (left), Sentinel-2 CNN (centre) and XGBoost (right).](assets/img/comparison_60m.jpg)
+![City reference canopy against predicted canopy in each 60 m cell: U-Net (left), Sentinel-2 CNN (centre) and XGBoost (right).](assets/img/comparison_60m.jpg){#fig-comparison-60m}
 
 The U-Net's error is about a fifth lower than the Sentinel CNN's, and its scatter hugs the diagonal more tightly at low and moderate canopy, where most of Philadelphia lies. The comparison flatters it in one respect, however: because the reference was built partly from the same photographs, the U-Net reproduces a map derived in part from its own input, whereas the Sentinel models had to learn from an independent sensor. In that light, the narrow gap is a strong result for free satellite imagery. The larger gain from aerial imagery is qualitative: the U-Net shows *where* within a cell the trees stand, which no 10 m model can.
 
@@ -125,4 +125,4 @@ The U-Net's error is about a fifth lower than the Sentinel CNN's, and its scatte
 
 Applying the selected model to all 395 blocks gives a citywide 1 m tree mask and a 10 m summary of canopy percentage. It reproduces the familiar geography of Philadelphia's canopy: dense woodland along the Wissahickon and Pennypack and in Fairmount Park, a lighter scatter through the Northwest and Northeast, and very little across South Philadelphia, the river wards and the industrial Delaware waterfront. Because it includes the training blocks, its accuracy is the held-out figure above, not its agreement with the reference everywhere. Summed to census tracts, it matches the reference with an error of 1.4 points (R² 0.98); the [next page](transfer.qmd#tracts) maps it tract by tract.
 
-![The U-Net's canopy prediction for 2017, summarised from the 1 m mask to 10 m cells.](assets/img/citywide_unet_canopy.jpg){width=85%}
+![The U-Net's canopy prediction for 2017, summarised from the 1 m mask to 10 m cells.](assets/img/citywide_unet_canopy.jpg){#fig-citywide-unet-canopy width=85%}

@@ -33,7 +33,7 @@ The labels come from the Philadelphia Land Cover Raster, which assigns every hal
 
 First, the label is not independent of the input: the map was partly built from the same NAIP photographs that the U-Net sees, so agreement measures how well the U-Net reproduces a classification derived in part from its own imagery. Second, the metadata states that no accuracy assessment was carried out for this dataset, although it was manually reviewed and earlier maps of the same type have reached about 95% overall accuracy. The reference is therefore the best available description of Philadelphia's canopy, not an error-free one.
 
-![A 1 km block in Northeast Philadelphia: 2017 NAIP in true colour (left) and the City's tree class converted to the 1 m grid (right).](assets/img/naip_and_label.jpg){width=80%}
+![A 1 km block in Northeast Philadelphia: 2017 NAIP in true colour (left) and the City's tree class converted to the 1 m grid (right).](assets/img/naip_and_label.jpg){#fig-naip-and-label width=80%}
 
 ## Why these years {#years}
 

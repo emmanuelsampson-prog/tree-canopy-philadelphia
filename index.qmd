@@ -38,7 +38,7 @@ This project tests whether a deep-learning model trained on free aerial photogra
 - **RQ2.** A greenness (NDVI) threshold tuned in the same way reaches only 0.540, and the U-Net beats it in all 60 test blocks. A second training run gives 0.750. At 60 m, its error is about a fifth lower than my best Sentinel-2 model's. [Read more →](results.qmd#rq2)
 - **RQ3.** On the October 2019 and spring 2022 flights, IoU falls to 0.57 and 0.52. Modelled canopy falls by three points since 2017, but the model's own bias shifts by the same amount, so no change can yet be claimed. [Read more →](transfer.qmd)
 
-![The U-Net's canopy prediction for 2017, summarised from the 1 m mask to 10 m cells.](assets/img/citywide_unet_canopy.jpg){width=85%}
+![The U-Net's canopy prediction for 2017, summarised from the 1 m mask to 10 m cells.](assets/img/citywide_unet_canopy.jpg){#fig-citywide-unet-canopy width=85%}
 
 ## How the site is organised
 

@@ -50,7 +50,7 @@ show_fig(fig)
 
 Accuracy falls clearly on both later flights, and recall falls further than precision, so the model misses more trees rather than inventing them. Part of the fall is real change, since any tree felled or planted after 2018 now counts as an error. But the size of the drop, and the fact that it is larger for 2022 than for 2019, point mainly to the imagery itself. The 2019 photographs, flown in mid- to late October under a low sun, show browner, darker crowns and long shadows; the 2022 photographs, flown between late April and mid-May, show many crowns still pale or only partly in leaf. The median NDVI of pixels the reference calls tree is 0.30 in 2017, **0.07 in 2019** and 0.30 in 2022. NAIP is not calibrated between years, so these values are not a measure of leaf health, but the collapse in near-infrared contrast in 2019 is consistent with autumn foliage.
 
-![The same test block in the 2017, 2019 and 2022 flights (top) and the U-Net's tree mask for each (bottom). The model was trained only on 2017.](assets/img/years_example.jpg)
+![The same test block in the 2017, 2019 and 2022 flights (top) and the U-Net's tree mask for each (bottom). The model was trained only on 2017.](assets/img/years_example.jpg){#fig-years-example}
 
 ## What the model suggests about change
 
