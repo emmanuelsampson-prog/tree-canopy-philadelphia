@@ -45,7 +45,21 @@ First, the label is not independent of the input: the map was partly built from 
 | 2022 | Philadelphia (PA) | 0.6 m | 30 April–17 May (spring) |
 | 2023 | New Jersey side only | 0.3 m | July–August |
 
-I found no NAIP over Philadelphia for 2024–2026 in that catalogue. The City's own 2024 aerial photos have no near-infrared band and were flown in April and May [(PASDA)](https://geo.btaa.org/catalog/pasda-7031), so the model can't use them.
+I found no NAIP over Philadelphia for 2024–2026 in that catalogue, and none on PASDA, where the latest Pennsylvania NAIP is the 2022 flight [(PASDA)](https://geo.btaa.org/catalog/pasda-3221).
+
+### Newer data considered and not used {#newer-data}
+
+Three more recent Philadelphia datasets exist. I checked each against two requirements of the model: four bands, including near-infrared, and leaf-on timing. None meets both, so none could replace NAIP as model input.
+
+| Dataset | What it actually is | Why it was not used |
+|---|---|---|
+| City lidar, listed on PASDA as "LiDAR – LAS Files 2025" [(PASDA)](https://geo.btaa.org/catalog/pasda-7158) | Collected for the City in spring 2022 (NOAA gives 29 March 2022), leaf-off, USGS Quality Level 1 (at least 8 points per m², 16 downtown) [(NOAA)](https://www.fisheries.noaa.gov/inport/item/70168). "2025" is the publication year, not the flight year. | It is height data, not imagery, so it cannot be fed to a model trained on NAIP. Its delivered classes contain no vegetation class, and, flown before leaf-out, it under-records deciduous crowns. |
+| DVRPC 2025 orthoimagery [(PASDA)](https://geo.btaa.org/catalog/pasda-3224) | 1 ft natural-colour aerial photographs, flown in late winter or early spring 2025 | No near-infrared band, and trees are largely bare. |
+| City of Philadelphia 2024 aerial photographs [(PASDA)](https://geo.btaa.org/catalog/pasda-7031) | Natural-colour photographs flown in April and May 2024 | No near-infrared band, and crowns are only partly in leaf. |
+
+: Newer datasets checked against the model's requirements {.striped}
+
+The 2022 lidar is nonetheless valuable, as a check on the model rather than as input to it. It shares no source with NAIP, and it was flown four to seven weeks before the spring 2022 NAIP. A canopy layer derived from it (returns more than about 3 m above the ground, with the City's building footprints removed) would give an independent reference for the 2022 results and could help separate real canopy change since 2018 from the seasonal effect described on the [results page](transfer.qmd). Because it is leaf-off, such a layer would itself understate deciduous canopy, so it would bound the 2022 estimate rather than settle it. I set this out as the next step in the [recommendations](conclusions.qmd#recommendations).
 
 From these, I selected two years, each for a stated reason. **2019** is the nearest later flight and, unlike 2017, was not used to build the City's map, so scoring it against the 2018 reference is a partly independent test; it is also within about a year of the 2018 lidar, so real change should be small. **2022** is the most recent flight that covers the city, and so the only basis for asking what has happened since. The 2023 flight covers only the New Jersey side and was excluded. The catalogue also holds Philadelphia flights from 2010, 2013 and 2015, but those predate the reference and lie outside this forward-looking question.
 
