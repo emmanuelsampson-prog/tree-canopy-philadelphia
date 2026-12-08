@@ -29,7 +29,7 @@ This project tests whether a U-Net trained on free 2017 NAIP aerial imagery (1 m
 ├── assets/
 │   ├── geo/                    block and tract boundaries with results, for the interactive maps
 │   └── img/                    figures
-├── reports/                    submission report, full report and slides (PDF)
+├── reports/                    final presentation slides (PDF)
 └── docs/                       rendered website (served by GitHub Pages)
 ```
 

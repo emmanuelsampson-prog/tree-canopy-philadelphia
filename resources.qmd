@@ -1,11 +1,11 @@
 ---
-title: "Code and reports"
+title: "Code and references"
 subtitle: "Everything needed to check or rerun the work"
 ---
 
 ## Repository
 
-All code, notebooks, results and documents are in the public repository [emmanuelsampson-prog/tree-canopy-philadelphia](https://github.com/emmanuelsampson-prog/tree-canopy-philadelphia).
+All code, notebooks and results are in the public repository [emmanuelsampson-prog/tree-canopy-philadelphia](https://github.com/emmanuelsampson-prog/tree-canopy-philadelphia).
 
 | Folder | Contents |
 |---|---|
@@ -13,7 +13,6 @@ All code, notebooks, results and documents are in the public repository [emmanue
 | `data/results/` | 2017 results: block split, per-block test scores, training history, 60 m comparison, NAIP tiles used, band statistics and the full results summary |
 | `data/years/` | 2019 and 2022 results: transfer scores, the second training run, the NAIP catalogue by year and canopy by tract and year |
 | `assets/geo/` | Block and tract boundaries with results attached, used by the interactive maps |
-| `reports/` | The submission report, the full report and the slides (PDF) |
 | `docs/` | The rendered website |
 
 ## Notebooks
@@ -24,12 +23,6 @@ Both notebooks run on Google Colab with a single GPU and write to their own run 
 - **`12_naip_years.ipynb`**: repeats training with a second seed, lists every NAIP year in the catalogue, reads the 2019 and 2022 flights, chooses their settings on validation blocks, scores them on test blocks, and summarises canopy by year, tract and income.
 
 The large rasters (the 1 m mask and the trained weights) are not stored in the repository; the notebooks regenerate them.
-
-## Reports and slides
-
-- [Submission report (PDF)](reports/Submission_Report_Tree_Canopy_UNet.pdf)
-- [Full report (PDF)](reports/Full_Report_Tree_Canopy_UNet.pdf)
-- [Presentation slides (PDF)](reports/Presentation_Tree_Canopy_UNet.pdf)
 
 ## Earlier work {#earlier-work}
 
@@ -50,3 +43,8 @@ This project builds on my earlier study, *Seeing Philadelphia's Trees from Space
 11. Loshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. *ICLR 2019*.
 12. Milletari, F., Navab, N., & Ahmadi, S.-A. (2016). V-Net: Fully convolutional neural networks for volumetric medical image segmentation. *3DV 2016*, 565–571.
 13. U.S. Census Bureau. American Community Survey 2014–2018 5-year estimates and TIGER/Line census tracts. <https://www.census.gov/data/developers/data-sets/acs-5year.html>
+14. Robinson, C., Hou, L., Malkin, K., Soobitsky, R., Czawlytko, J., Dilkina, B., & Jojic, N. (2019). Large scale high-resolution land cover mapping with multi-resolution data. *Proceedings of CVPR 2019*, 12726–12735.
+15. Schwarz, K., Fragkias, M., Boone, C. G., et al. (2015). Trees grow on money: urban tree canopy cover and environmental justice. *PLOS ONE*, 10(4), e0122051. <https://doi.org/10.1371/journal.pone.0122051>
+16. Timilsina, S., Aryal, J., & Kirkpatrick, J. B. (2020). Mapping urban tree cover changes using object-based convolution neural network (OB-CNN). *Remote Sensing*, 12(18), 3017. <https://doi.org/10.3390/rs12183017>
+17. Wagner, F. H., Sanchez, A., Tarabalka, Y., et al. (2019). Using the U-net convolutional network to map forest types and disturbance in the Atlantic rainforest with very high resolution images. *Remote Sensing in Ecology and Conservation*, 5(4), 360–375. <https://doi.org/10.1002/rse2.111>
+

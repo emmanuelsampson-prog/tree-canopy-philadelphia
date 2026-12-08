@@ -2,7 +2,8 @@
 title: "Mapping Philadelphia's Tree Canopy with U-Net and Aerial Imagery"
 subtitle: "Pixel-level segmentation of NAIP aerial imagery, tested against the City's canopy map in held-out areas and on later flights"
 author: "Emmanuel Amissah Sampson"
-date: "1 December 2026"
+date: "8 December 2026"
+date-format: "D MMMM YYYY"
 toc: false
 
 ---
@@ -51,4 +52,4 @@ This project tests whether a deep-learning model trained on free aerial photogra
 | [Results: 2017](results.qmd) | RQ1 and RQ2, with interactive maps of every test block |
 | [Results: 2019 and 2022](transfer.qmd) | RQ3, with an interactive tract map for each year |
 | [Conclusions](conclusions.qmd) | Conclusions, limitations and recommendations |
-| [Code and reports](resources.qmd) | Notebooks, data, the written reports and the slides |
+| [Code and references](resources.qmd) | Notebooks, data, earlier work and references |

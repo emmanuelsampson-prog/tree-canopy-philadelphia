@@ -39,7 +39,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-47d1b451e70eb7ba7917ff7ef2255338.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-129e90eff36a5b6e54f1e597f96400ce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -179,7 +179,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./resources.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Code, reports and references</span></a>
+ <span class="menu-text">Code and references</span></a>
   </div>
 </li>
     </ul>
@@ -193,7 +193,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul class="collapse">
   <li><a href="#the-problem" id="toc-the-problem" class="nav-link active" data-scroll-target="#the-problem">The problem</a></li>
+  <li><a href="#what-earlier-studies-found" id="toc-what-earlier-studies-found" class="nav-link" data-scroll-target="#what-earlier-studies-found">What earlier studies found</a></li>
   <li><a href="#aim-goals-and-research-questions" id="toc-aim-goals-and-research-questions" class="nav-link" data-scroll-target="#aim-goals-and-research-questions">Aim, goals and research questions</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/emmanuelsampson-prog/tree-canopy-philadelphia/blob/main/introduction.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
@@ -203,7 +205,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Introduction</h1>
-<p class="subtitle lead">The problem, the aim and the three research questions</p>
+<p class="subtitle lead">The problem, earlier studies, the aim and the three research questions</p>
 </div>
 
 
@@ -225,6 +227,12 @@ ul.task-list li input[type="checkbox"] {
 <p>Philadelphia has committed, through the Philly Tree Plan of February 2023, to bringing every neighbourhood to 30% tree cover within thirty years. The City’s own evidence shows the canopy moving the other way: its 2019 Tree Canopy Assessment recorded about a fifth of the city under trees in 2018, after a net loss of roughly 6% since 2008. The only detailed map behind those figures is a half-foot land cover raster built from 2017 aerial imagery, 2018 lidar and planimetric data, and it has not been refreshed since. Newer data do exist: lidar collected for the City in spring 2022 and published in 2025, and colour aerial photographs flown in 2024 and 2025. None of them, however, provides the leaf-on, near-infrared imagery that a canopy model of this kind needs, as I explain on the <a href="./data.html#newer-data">Data page</a>.</p>
 <p>The aerial photography at the heart of that map is not scarce. The National Agriculture Imagery Program (NAIP) photographs Pennsylvania every few years and releases four-band imagery at 1 m or finer, free of charge. If a model could learn from the City’s map how canopy appears in NAIP, every new flight could become a draft canopy map at a resolution fine enough to see individual street trees. This project builds directly on my earlier <a href="./resources.html#earlier-work">Sentinel-2 study</a>, which estimated canopy in 60 m cells from satellite imagery, and moves from estimating fractions in coarse cells to classifying every 1 m pixel.</p>
 </section>
+<section id="what-earlier-studies-found" class="level2">
+<h2 class="anchored" data-anchor-id="what-earlier-studies-found">What earlier studies found</h2>
+<p>Mapping canopy from aerial imagery with deep learning is now well established. Wagner et al.&nbsp;(2019) used a U-Net on very high-resolution satellite images of Brazil’s Atlantic rainforest to separate natural forest from eucalyptus plantations, with an IoU of 0.96. More so, Robinson et al.&nbsp;(2019) showed that models trained on high-resolution aerial imagery and labels from part of the north-eastern United States could be extended to a 1 m land cover map of the whole contiguous United States. In cities, Timilsina, Aryal and Kirkpatrick (2020) combined object-based image analysis with a convolutional network, trained on labels derived from lidar and greenness, to map tree cover change in suburban Hobart between 2005 and 2015/16, with an overall accuracy of 96–98%.</p>
+<p>Again, the reason for mapping canopy at all is that its shade is unequally shared. Schwarz et al.&nbsp;(2015) found, across seven US cities, that canopy cover rises strongly with median household income, and that racial differences largely disappear once income, education and housing age are taken into account. Philadelphia is no exception, as my <a href="./resources.html#earlier-work">earlier study</a> showed.</p>
+<p>Against this backdrop, this project asks a narrower question that these studies leave open: whether a U-Net trained on one free NAIP flight can reproduce a city’s own detailed canopy map in areas it has not seen, and whether it carries over to later flights taken in a different season. Consequently, the evaluation design and the season of the imagery, rather than the architecture itself, are at the centre of the work.</p>
+</section>
 <section id="aim-goals-and-research-questions" class="level2">
 <h2 class="anchored" data-anchor-id="aim-goals-and-research-questions">Aim, goals and research questions</h2>
 <p><strong>Aim.</strong> To test whether deep learning applied to freely available aerial imagery can map Philadelphia’s tree canopy at 1 m reliably enough to support the City’s 30% goal, and whether that capability carries over to later imagery.</p>
@@ -240,6 +248,13 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>RQ2.</strong> How does the U-Net compare with a greenness baseline and with the Sentinel-2 models at 60 m, and is its accuracy stable across training runs?</p>
 <p><strong>RQ3.</strong> Does the model hold up on later NAIP flights, and what does it suggest about Philadelphia’s canopy since 2017?</p>
 </div>
+</section>
+<section id="references" class="level2 references">
+<h2 class="references anchored" data-anchor-id="references">References</h2>
+<p>Robinson, C., Hou, L., Malkin, K., Soobitsky, R., Czawlytko, J., Dilkina, B. and Jojic, N. (2019) ‘Large scale high-resolution land cover mapping with multi-resolution data’, <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>, pp.&nbsp;12726–12735.</p>
+<p>Schwarz, K., Fragkias, M., Boone, C. G. et al.&nbsp;(2015) ‘Trees grow on money: urban tree canopy cover and environmental justice’, <em>PLOS ONE</em>, 10(4), e0122051. <a href="https://doi.org/10.1371/journal.pone.0122051" class="uri">https://doi.org/10.1371/journal.pone.0122051</a></p>
+<p>Timilsina, S., Aryal, J. and Kirkpatrick, J. B. (2020) ‘Mapping urban tree cover changes using object-based convolution neural network (OB-CNN)’, <em>Remote Sensing</em>, 12(18), 3017. <a href="https://doi.org/10.3390/rs12183017" class="uri">https://doi.org/10.3390/rs12183017</a></p>
+<p>Wagner, F. H., Sanchez, A., Tarabalka, Y. et al.&nbsp;(2019) ‘Using the U-net convolutional network to map forest types and disturbance in the Atlantic rainforest with very high resolution images’, <em>Remote Sensing in Ecology and Conservation</em>, 5(4), pp.&nbsp;360–375. <a href="https://doi.org/10.1002/rse2.111" class="uri">https://doi.org/10.1002/rse2.111</a></p>
 
 
 </section>

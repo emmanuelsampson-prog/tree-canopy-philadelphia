@@ -2,61 +2,51 @@
   {
     "objectID": "resources.html",
     "href": "resources.html",
-    "title": "Code and reports",
+    "title": "Code and references",
     "section": "",
-    "text": "All code, notebooks, results and documents are in the public repository emmanuelsampson-prog/tree-canopy-philadelphia.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nThe two analysis notebooks, with their outputs\n\n\ndata/results/\n2017 results: block split, per-block test scores, training history, 60 m comparison, NAIP tiles used, band statistics and the full results summary\n\n\ndata/years/\n2019 and 2022 results: transfer scores, the second training run, the NAIP catalogue by year and canopy by tract and year\n\n\nassets/geo/\nBlock and tract boundaries with results attached, used by the interactive maps\n\n\nreports/\nThe submission report, the full report and the slides (PDF)\n\n\ndocs/\nThe rendered website",
+    "text": "All code, notebooks and results are in the public repository emmanuelsampson-prog/tree-canopy-philadelphia.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nThe two analysis notebooks, with their outputs\n\n\ndata/results/\n2017 results: block split, per-block test scores, training history, 60 m comparison, NAIP tiles used, band statistics and the full results summary\n\n\ndata/years/\n2019 and 2022 results: transfer scores, the second training run, the NAIP catalogue by year and canopy by tract and year\n\n\nassets/geo/\nBlock and tract boundaries with results attached, used by the interactive maps\n\n\ndocs/\nThe rendered website",
     "crumbs": [
-      "Code, reports and references"
+      "Code and references"
     ]
   },
   {
     "objectID": "resources.html#repository",
     "href": "resources.html#repository",
-    "title": "Code and reports",
+    "title": "Code and references",
     "section": "",
-    "text": "All code, notebooks, results and documents are in the public repository emmanuelsampson-prog/tree-canopy-philadelphia.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nThe two analysis notebooks, with their outputs\n\n\ndata/results/\n2017 results: block split, per-block test scores, training history, 60 m comparison, NAIP tiles used, band statistics and the full results summary\n\n\ndata/years/\n2019 and 2022 results: transfer scores, the second training run, the NAIP catalogue by year and canopy by tract and year\n\n\nassets/geo/\nBlock and tract boundaries with results attached, used by the interactive maps\n\n\nreports/\nThe submission report, the full report and the slides (PDF)\n\n\ndocs/\nThe rendered website",
+    "text": "All code, notebooks and results are in the public repository emmanuelsampson-prog/tree-canopy-philadelphia.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nThe two analysis notebooks, with their outputs\n\n\ndata/results/\n2017 results: block split, per-block test scores, training history, 60 m comparison, NAIP tiles used, band statistics and the full results summary\n\n\ndata/years/\n2019 and 2022 results: transfer scores, the second training run, the NAIP catalogue by year and canopy by tract and year\n\n\nassets/geo/\nBlock and tract boundaries with results attached, used by the interactive maps\n\n\ndocs/\nThe rendered website",
     "crumbs": [
-      "Code, reports and references"
+      "Code and references"
     ]
   },
   {
     "objectID": "resources.html#notebooks",
     "href": "resources.html#notebooks",
-    "title": "Code and reports",
+    "title": "Code and references",
     "section": "Notebooks",
     "text": "Notebooks\nBoth notebooks run on Google Colab with a single GPU and write to their own run folder, so the earlier Sentinel-2 run is only ever read. Every stage saves its output and resumes after an interruption.\n\n11_unet_naip.ipynb: queries NAIP through the STAC API, builds the 1 m labels and blocks, checks alignment, makes the spatial split, trains the U-Net, chooses the epoch and threshold on validation blocks, scores the test blocks and the NDVI baseline, runs the 60 m comparison with the Sentinel-2 models, and writes the citywide map.\n12_naip_years.ipynb: repeats training with a second seed, lists every NAIP year in the catalogue, reads the 2019 and 2022 flights, chooses their settings on validation blocks, scores them on test blocks, and summarises canopy by year, tract and income.\n\nThe large rasters (the 1 m mask and the trained weights) are not stored in the repository; the notebooks regenerate them.",
     "crumbs": [
-      "Code, reports and references"
-    ]
-  },
-  {
-    "objectID": "resources.html#reports-and-slides",
-    "href": "resources.html#reports-and-slides",
-    "title": "Code and reports",
-    "section": "Reports and slides",
-    "text": "Reports and slides\n\nSubmission report (PDF)\nFull report (PDF)\nPresentation slides (PDF)",
-    "crumbs": [
-      "Code, reports and references"
+      "Code and references"
     ]
   },
   {
     "objectID": "resources.html#earlier-work",
     "href": "resources.html#earlier-work",
-    "title": "Code and reports",
+    "title": "Code and references",
     "section": "Earlier work",
     "text": "Earlier work\nThis project builds on my earlier study, Seeing Philadelphia’s Trees from Space, which estimated canopy in 60 m cells from free Sentinel-2 imagery with XGBoost and a convolutional network, evaluated on five spatial folds. Its out-of-fold predictions are the Sentinel-2 benchmark used for RQ2.",
     "crumbs": [
-      "Code, reports and references"
+      "Code and references"
     ]
   },
   {
     "objectID": "resources.html#references",
     "href": "resources.html#references",
-    "title": "Code and reports",
+    "title": "Code and references",
     "section": "References",
-    "text": "References\n\nO’Neil-Dunne, J. (2019). Tree Canopy Assessment: Philadelphia, PA. University of Vermont Spatial Analysis Laboratory for the City of Philadelphia. https://www.phila.gov/media/20200210173518/Tree-Canopy-Assessment-Report-12-03-19.pdf\nWHYY (2023, 23 February). After years of work, Philly releases final plan to increase the city’s tree canopy. https://whyy.org/articles/philly-final-plan-increase-tree-canopy/\nCity of Philadelphia. Philadelphia Land Cover Raster 2018, full metadata, via PASDA. https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PhiladelphiaLandCoverRaster2018.xml\nUSDA Farm Service Agency. National Agriculture Imagery Program 2017, Pennsylvania, metadata, via PASDA. https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2017.xml\nMicrosoft Planetary Computer. National Agriculture Imagery Program (NAIP). https://planetarycomputer.microsoft.com/dataset/naip\nCity of Philadelphia. Aerial Photography 2024, tile index, via PASDA. https://geo.btaa.org/catalog/pasda-7031\nRonneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. MICCAI 2015, LNCS 9351, 234–241.\nHe, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. Proceedings of CVPR 2016, 770–778.\nIakubovskii, P. (2019). Segmentation Models PyTorch. https://github.com/qubvel-org/segmentation_models.pytorch\nRoberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography, 40(8), 913–929.\nLoshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. ICLR 2019.\nMilletari, F., Navab, N., & Ahmadi, S.-A. (2016). V-Net: Fully convolutional neural networks for volumetric medical image segmentation. 3DV 2016, 565–571.\nU.S. Census Bureau. American Community Survey 2014–2018 5-year estimates and TIGER/Line census tracts. https://www.census.gov/data/developers/data-sets/acs-5year.html",
+    "text": "References\n\nO’Neil-Dunne, J. (2019). Tree Canopy Assessment: Philadelphia, PA. University of Vermont Spatial Analysis Laboratory for the City of Philadelphia. https://www.phila.gov/media/20200210173518/Tree-Canopy-Assessment-Report-12-03-19.pdf\nWHYY (2023, 23 February). After years of work, Philly releases final plan to increase the city’s tree canopy. https://whyy.org/articles/philly-final-plan-increase-tree-canopy/\nCity of Philadelphia. Philadelphia Land Cover Raster 2018, full metadata, via PASDA. https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PhiladelphiaLandCoverRaster2018.xml\nUSDA Farm Service Agency. National Agriculture Imagery Program 2017, Pennsylvania, metadata, via PASDA. https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2017.xml\nMicrosoft Planetary Computer. National Agriculture Imagery Program (NAIP). https://planetarycomputer.microsoft.com/dataset/naip\nCity of Philadelphia. Aerial Photography 2024, tile index, via PASDA. https://geo.btaa.org/catalog/pasda-7031\nRonneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. MICCAI 2015, LNCS 9351, 234–241.\nHe, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. Proceedings of CVPR 2016, 770–778.\nIakubovskii, P. (2019). Segmentation Models PyTorch. https://github.com/qubvel-org/segmentation_models.pytorch\nRoberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography, 40(8), 913–929.\nLoshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. ICLR 2019.\nMilletari, F., Navab, N., & Ahmadi, S.-A. (2016). V-Net: Fully convolutional neural networks for volumetric medical image segmentation. 3DV 2016, 565–571.\nU.S. Census Bureau. American Community Survey 2014–2018 5-year estimates and TIGER/Line census tracts. https://www.census.gov/data/developers/data-sets/acs-5year.html\nRobinson, C., Hou, L., Malkin, K., Soobitsky, R., Czawlytko, J., Dilkina, B., & Jojic, N. (2019). Large scale high-resolution land cover mapping with multi-resolution data. Proceedings of CVPR 2019, 12726–12735.\nSchwarz, K., Fragkias, M., Boone, C. G., et al. (2015). Trees grow on money: urban tree canopy cover and environmental justice. PLOS ONE, 10(4), e0122051. https://doi.org/10.1371/journal.pone.0122051\nTimilsina, S., Aryal, J., & Kirkpatrick, J. B. (2020). Mapping urban tree cover changes using object-based convolution neural network (OB-CNN). Remote Sensing, 12(18), 3017. https://doi.org/10.3390/rs12183017\nWagner, F. H., Sanchez, A., Tarabalka, Y., et al. (2019). Using the U-net convolutional network to map forest types and disturbance in the Atlantic rainforest with very high resolution images. Remote Sensing in Ecology and Conservation, 5(4), 360–375. https://doi.org/10.1002/rse2.111",
     "crumbs": [
-      "Code, reports and references"
+      "Code and references"
     ]
   },
   {
@@ -223,11 +213,31 @@
     ]
   },
   {
+    "objectID": "introduction.html#what-earlier-studies-found",
+    "href": "introduction.html#what-earlier-studies-found",
+    "title": "Introduction",
+    "section": "What earlier studies found",
+    "text": "What earlier studies found\nMapping canopy from aerial imagery with deep learning is now well established. Wagner et al. (2019) used a U-Net on very high-resolution satellite images of Brazil’s Atlantic rainforest to separate natural forest from eucalyptus plantations, with an IoU of 0.96. More so, Robinson et al. (2019) showed that models trained on high-resolution aerial imagery and labels from part of the north-eastern United States could be extended to a 1 m land cover map of the whole contiguous United States. In cities, Timilsina, Aryal and Kirkpatrick (2020) combined object-based image analysis with a convolutional network, trained on labels derived from lidar and greenness, to map tree cover change in suburban Hobart between 2005 and 2015/16, with an overall accuracy of 96–98%.\nAgain, the reason for mapping canopy at all is that its shade is unequally shared. Schwarz et al. (2015) found, across seven US cities, that canopy cover rises strongly with median household income, and that racial differences largely disappear once income, education and housing age are taken into account. Philadelphia is no exception, as my earlier study showed.\nAgainst this backdrop, this project asks a narrower question that these studies leave open: whether a U-Net trained on one free NAIP flight can reproduce a city’s own detailed canopy map in areas it has not seen, and whether it carries over to later flights taken in a different season. Consequently, the evaluation design and the season of the imagery, rather than the architecture itself, are at the centre of the work.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
     "objectID": "introduction.html#aim-goals-and-research-questions",
     "href": "introduction.html#aim-goals-and-research-questions",
     "title": "Introduction",
     "section": "Aim, goals and research questions",
     "text": "Aim, goals and research questions\nAim. To test whether deep learning applied to freely available aerial imagery can map Philadelphia’s tree canopy at 1 m reliably enough to support the City’s 30% goal, and whether that capability carries over to later imagery.\nGoals. I set out to:\n\nbuild a reproducible, geographically held-out 1 m training set from 2017 NAIP and the City’s native canopy classes;\ntrain a U-Net and benchmark it against a simple greenness baseline and against my Sentinel-2 models;\ntest the stability of the result across training runs and its transfer to the later NAIP flights available for Philadelphia; and\ntranslate the findings into recommendations for the City’s canopy monitoring.\n\n\nRQ1. How accurately can a U-Net identify tree-canopy pixels in 2017 NAIP imagery, compared with the City’s classified canopy reference, in geographically held-out areas?\nRQ2. How does the U-Net compare with a greenness baseline and with the Sentinel-2 models at 60 m, and is its accuracy stable across training runs?\nRQ3. Does the model hold up on later NAIP flights, and what does it suggest about Philadelphia’s canopy since 2017?",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "introduction.html#references",
+    "href": "introduction.html#references",
+    "title": "Introduction",
+    "section": "References",
+    "text": "References\nRobinson, C., Hou, L., Malkin, K., Soobitsky, R., Czawlytko, J., Dilkina, B. and Jojic, N. (2019) ‘Large scale high-resolution land cover mapping with multi-resolution data’, Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 12726–12735.\nSchwarz, K., Fragkias, M., Boone, C. G. et al. (2015) ‘Trees grow on money: urban tree canopy cover and environmental justice’, PLOS ONE, 10(4), e0122051. https://doi.org/10.1371/journal.pone.0122051\nTimilsina, S., Aryal, J. and Kirkpatrick, J. B. (2020) ‘Mapping urban tree cover changes using object-based convolution neural network (OB-CNN)’, Remote Sensing, 12(18), 3017. https://doi.org/10.3390/rs12183017\nWagner, F. H., Sanchez, A., Tarabalka, Y. et al. (2019) ‘Using the U-net convolutional network to map forest types and disturbance in the Atlantic rainforest with very high resolution images’, Remote Sensing in Ecology and Conservation, 5(4), pp. 360–375. https://doi.org/10.1002/rse2.111",
     "crumbs": [
       "Introduction"
     ]
@@ -257,7 +267,7 @@
     "href": "index.html#how-the-site-is-organised",
     "title": "Mapping Philadelphia’s Tree Canopy with U-Net and Aerial Imagery",
     "section": "How the site is organised",
-    "text": "How the site is organised\n\n\n\nPage\nWhat it covers\n\n\n\n\nIntroduction\nThe problem, the aim, the four goals and the three research questions\n\n\nData\nThe imagery, the City’s reference, how they were collected through APIs, and why 2017, 2019 and 2022 were chosen\n\n\nMethods\nThe 1 m labels, the spatial split, the U-Net, the baseline and how settings were chosen\n\n\nResults: 2017\nRQ1 and RQ2, with interactive maps of every test block\n\n\nResults: 2019 and 2022\nRQ3, with an interactive tract map for each year\n\n\nConclusions\nConclusions, limitations and recommendations\n\n\nCode and reports\nNotebooks, data, the written reports and the slides",
+    "text": "How the site is organised\n\n\n\nPage\nWhat it covers\n\n\n\n\nIntroduction\nThe problem, the aim, the four goals and the three research questions\n\n\nData\nThe imagery, the City’s reference, how they were collected through APIs, and why 2017, 2019 and 2022 were chosen\n\n\nMethods\nThe 1 m labels, the spatial split, the U-Net, the baseline and how settings were chosen\n\n\nResults: 2017\nRQ1 and RQ2, with interactive maps of every test block\n\n\nResults: 2019 and 2022\nRQ3, with an interactive tract map for each year\n\n\nConclusions\nConclusions, limitations and recommendations\n\n\nCode and references\nNotebooks, data, earlier work and references",
     "crumbs": [
       "Home"
     ]

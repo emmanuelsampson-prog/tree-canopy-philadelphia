@@ -11,7 +11,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: 0; color: #000; }
 h1.title { font-size: 2.3rem; }
 .quarto-title .subtitle { font-family: "EB Garamond", Georgia, serif; font-size: 1.3rem; color: #333; }
 body, p, li, td, th { font-family: "Lato", "Helvetica Neue", Arial, sans-serif; }
-main p, main li { text-align: justify; hyphens: auto; line-height: 1.6; }
+main p, main li { text-align: left; hyphens: manual; line-height: 1.6; }
 .sidebar li, .sidebar p { text-align: left; }
 .figure-caption, figcaption { font-size: 0.88rem; color: #444; text-align: left; }
 table { font-size: 0.92rem; }
@@ -24,3 +24,4 @@ thead th { border-bottom: 2px solid #011F5B !important; }
 .navbar-title { font-family: "EB Garamond", Georgia, serif; font-size: 1.25rem; }
 .note { font-size: 0.9rem; color: #444; }
 main .kpi p, main .kpis p { text-align: left; hyphens: none; }
+.references p { text-align: left; padding-left: 1.5em; text-indent: -1.5em; }

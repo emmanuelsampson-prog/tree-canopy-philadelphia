@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Code and reports – Philadelphia Tree Canopy</title>
+<title>Code and references – Philadelphia Tree Canopy</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-47d1b451e70eb7ba7917ff7ef2255338.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-129e90eff36a5b6e54f1e597f96400ce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,7 +81,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./resources.html">Code, reports and references</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./resources.html">Code and references</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -178,7 +178,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./resources.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Code, reports and references</span></a>
+ <span class="menu-text">Code and references</span></a>
   </div>
 </li>
     </ul>
@@ -193,7 +193,6 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#repository" id="toc-repository" class="nav-link active" data-scroll-target="#repository">Repository</a></li>
   <li><a href="#notebooks" id="toc-notebooks" class="nav-link" data-scroll-target="#notebooks">Notebooks</a></li>
-  <li><a href="#reports-and-slides" id="toc-reports-and-slides" class="nav-link" data-scroll-target="#reports-and-slides">Reports and slides</a></li>
   <li><a href="#earlier-work" id="toc-earlier-work" class="nav-link" data-scroll-target="#earlier-work">Earlier work</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
@@ -204,7 +203,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Code and reports</h1>
+<h1 class="title">Code and references</h1>
 <p class="subtitle lead">Everything needed to check or rerun the work</p>
 </div>
 
@@ -224,7 +223,7 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="repository" class="level2">
 <h2 class="anchored" data-anchor-id="repository">Repository</h2>
-<p>All code, notebooks, results and documents are in the public repository <a href="https://github.com/emmanuelsampson-prog/tree-canopy-philadelphia">emmanuelsampson-prog/tree-canopy-philadelphia</a>.</p>
+<p>All code, notebooks and results are in the public repository <a href="https://github.com/emmanuelsampson-prog/tree-canopy-philadelphia">emmanuelsampson-prog/tree-canopy-philadelphia</a>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -254,10 +253,6 @@ ul.task-list li input[type="checkbox"] {
 <td>Block and tract boundaries with results attached, used by the interactive maps</td>
 </tr>
 <tr class="odd">
-<td><code>reports/</code></td>
-<td>The submission report, the full report and the slides (PDF)</td>
-</tr>
-<tr class="even">
 <td><code>docs/</code></td>
 <td>The rendered website</td>
 </tr>
@@ -272,14 +267,6 @@ ul.task-list li input[type="checkbox"] {
 <li><strong><code>12_naip_years.ipynb</code></strong>: repeats training with a second seed, lists every NAIP year in the catalogue, reads the 2019 and 2022 flights, chooses their settings on validation blocks, scores them on test blocks, and summarises canopy by year, tract and income.</li>
 </ul>
 <p>The large rasters (the 1 m mask and the trained weights) are not stored in the repository; the notebooks regenerate them.</p>
-</section>
-<section id="reports-and-slides" class="level2">
-<h2 class="anchored" data-anchor-id="reports-and-slides">Reports and slides</h2>
-<ul>
-<li><a href="reports/Submission_Report_Tree_Canopy_UNet.pdf">Submission report (PDF)</a></li>
-<li><a href="reports/Full_Report_Tree_Canopy_UNet.pdf">Full report (PDF)</a></li>
-<li><a href="reports/Presentation_Tree_Canopy_UNet.pdf">Presentation slides (PDF)</a></li>
-</ul>
 </section>
 <section id="earlier-work" class="level2">
 <h2 class="anchored" data-anchor-id="earlier-work">Earlier work</h2>
@@ -301,6 +288,10 @@ ul.task-list li input[type="checkbox"] {
 <li>Loshchilov, I., &amp; Hutter, F. (2019). Decoupled weight decay regularization. <em>ICLR 2019</em>.</li>
 <li>Milletari, F., Navab, N., &amp; Ahmadi, S.-A. (2016). V-Net: Fully convolutional neural networks for volumetric medical image segmentation. <em>3DV 2016</em>, 565–571.</li>
 <li>U.S. Census Bureau. American Community Survey 2014–2018 5-year estimates and TIGER/Line census tracts. <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html" class="uri">https://www.census.gov/data/developers/data-sets/acs-5year.html</a></li>
+<li>Robinson, C., Hou, L., Malkin, K., Soobitsky, R., Czawlytko, J., Dilkina, B., &amp; Jojic, N. (2019). Large scale high-resolution land cover mapping with multi-resolution data. <em>Proceedings of CVPR 2019</em>, 12726–12735.</li>
+<li>Schwarz, K., Fragkias, M., Boone, C. G., et al.&nbsp;(2015). Trees grow on money: urban tree canopy cover and environmental justice. <em>PLOS ONE</em>, 10(4), e0122051. <a href="https://doi.org/10.1371/journal.pone.0122051" class="uri">https://doi.org/10.1371/journal.pone.0122051</a></li>
+<li>Timilsina, S., Aryal, J., &amp; Kirkpatrick, J. B. (2020). Mapping urban tree cover changes using object-based convolution neural network (OB-CNN). <em>Remote Sensing</em>, 12(18), 3017. <a href="https://doi.org/10.3390/rs12183017" class="uri">https://doi.org/10.3390/rs12183017</a></li>
+<li>Wagner, F. H., Sanchez, A., Tarabalka, Y., et al.&nbsp;(2019). Using the U-net convolutional network to map forest types and disturbance in the Atlantic rainforest with very high resolution images. <em>Remote Sensing in Ecology and Conservation</em>, 5(4), 360–375. <a href="https://doi.org/10.1002/rse2.111" class="uri">https://doi.org/10.1002/rse2.111</a></li>
 </ol>
 
 
